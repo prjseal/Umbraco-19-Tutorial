@@ -1,0 +1,13 @@
+{
+  "name": "clean-bean-acceptance",
+  "private": true,
+  "description": "End-to-end checks that the Clean Bean site works, run against your own site.",
+  "scripts": {
+    "test": "playwright test",
+    "test:local": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}
