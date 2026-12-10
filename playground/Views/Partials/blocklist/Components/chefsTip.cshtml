@@ -1,0 +1,7 @@
+@using Umbraco.Cms.Core.Models.Blocks
+@inherits UmbracoViewPage<BlockListItem<ChefsTip, ChefsTipSettings>>
+@{
+    var highlighted = Model.Settings?.Highlighted == true;
+    var tipClass = highlighted ? "tip tip--highlighted" : "tip";
+}
+<p class="@tipClass"><strong>Chef's tip:</strong> @Model.Content.Tip</p>
