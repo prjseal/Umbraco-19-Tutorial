@@ -1,0 +1,43 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Enclosure>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    Layout = null;
+    var navItems = Model.Root().Children()
+        .OfType<Enclosure>().Where(x => !x.UmbracoNaviHide);
+    var animals = Model.Children()
+        .OfType<Animal>().Where(x => !x.CurrentlyAsleep);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>@Model.Name</title>
+</head>
+<body>
+    <nav class="zoo-nav" aria-label="Main">
+        <ul>
+            @foreach (var navItem in navItems)
+            {
+                <li><a href="@navItem.Url()">@navItem.Name</a></li>
+            }
+        </ul>
+    </nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+            @foreach (var crumb in Model.AncestorsOrSelf().Reverse())
+            {
+                <li><a href="@crumb.Url()">@crumb.Name</a></li>
+            }
+        </ol>
+    </nav>
+    <h1>@Model.Name</h1>
+    <h2>Animals</h2>
+    <ul>
+        @foreach (var animal in animals)
+        {
+            <li><a href="@animal.Url()">@animal.Name</a></li>
+        }
+    </ul>
+</body>
+</html>

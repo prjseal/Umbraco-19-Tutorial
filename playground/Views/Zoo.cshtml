@@ -1,0 +1,33 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Zoo>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    Layout = null;
+    var navItems = Model.Root().Children()
+        .OfType<Enclosure>().Where(x => !x.UmbracoNaviHide);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>@Model.Name</title>
+</head>
+<body>
+    <nav class="zoo-nav" aria-label="Main">
+        <ul>
+            @foreach (var navItem in navItems)
+            {
+                <li><a href="@navItem.Url()">@navItem.Name</a></li>
+            }
+        </ul>
+    </nav>
+    <h1>@Model.Name</h1>
+    <h2>Enclosures</h2>
+    <ul>
+        @foreach (var enclosure in Model.Children())
+        {
+            <li><a href="@enclosure.Url()">@enclosure.Name</a></li>
+        }
+    </ul>
+</body>
+</html>
