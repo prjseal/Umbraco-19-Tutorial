@@ -1,11 +1,15 @@
 @using Umbraco.Cms.Web.Common.PublishedModels;
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.MenuPage>
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@using Umbraco.Cms.Core.Models.Blocks
 @{
     var eyebrow = Model.Eyebrow;
     var pageTitle = Model.PageTitle;
     if (string.IsNullOrWhiteSpace(pageTitle)) { pageTitle = Model.Name; }
     var subtitle = Model.Subtitle;
+
+    var foodCategories = Model.FoodCategories;
+    var drinksCategories = Model.DrinksCategories;
 }
 <main id="main" class="menu-page">
 
@@ -20,5 +24,21 @@
         <p class="menu-page-intro__subtitle">@subtitle</p>
     }
   </div>
+
+  <section class="menu-group" aria-labelledby="food-heading">
+    <h2 id="food-heading" class="section-label">Food</h2>
+    @if (foodCategories is not null)
+    {
+        @await Html.GetBlockListHtmlAsync(foodCategories)
+    }
+  </section>
+
+  <section class="menu-group" aria-labelledby="drinks-heading">
+    <h2 id="drinks-heading" class="section-label">Drinks</h2>
+    @if (drinksCategories is not null)
+    {
+        @await Html.GetBlockListHtmlAsync(drinksCategories)
+    }
+  </section>
 
 </main>
