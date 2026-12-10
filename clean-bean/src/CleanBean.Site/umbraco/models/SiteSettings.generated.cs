@@ -90,6 +90,14 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		public virtual string Latitude => this.Value<string>(_publishedValueFallback, "latitude");
 
 		///<summary>
+		/// Legal Links: The links in the footer: Privacy, Cookies, Terms and Accessibility.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("legalLinks")]
+		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link> LegalLinks => this.Value<global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link>>(_publishedValueFallback, "legalLinks");
+
+		///<summary>
 		/// Longitude: -0.0908
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
@@ -138,11 +146,26 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		public virtual string PostalCode => this.Value<string>(_publishedValueFallback, "postalCode");
 
 		///<summary>
+		/// Show Closed Banner: Shows the closed notice above the header. Its words are the General.CurrentlyClosed dictionary item.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[ImplementPropertyType("showClosedBanner")]
+		public virtual bool ShowClosedBanner => this.Value<bool>(_publishedValueFallback, "showClosedBanner");
+
+		///<summary>
 		/// Street Address: Like 8 Stoney Street.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("streetAddress")]
 		public virtual string StreetAddress => this.Value<string>(_publishedValueFallback, "streetAddress");
+
+		///<summary>
+		/// Tagline: The line in the footer, and the hero's eyebrow when it has none of its own.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("tagline")]
+		public virtual string Tagline => this.Value<string>(_publishedValueFallback, "tagline");
 	}
 }

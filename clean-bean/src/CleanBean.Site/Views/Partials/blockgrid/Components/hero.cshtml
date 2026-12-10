@@ -5,6 +5,10 @@
     var content = Model.Content;
     var image = content.Image;
     var eyebrow = content.Eyebrow;
+    if (string.IsNullOrWhiteSpace(eyebrow))
+    {
+        eyebrow = Umbraco.AssignedContentItem?.SiteSettings()?.Tagline ?? "Simple coffee, done properly.";
+    }
     var heading = content.Heading;
 
     var isFirstRootBlock = ViewData["isFirstRootBlock"] as bool? ?? false;
@@ -19,6 +23,7 @@
   }
   <div class="hero__overlay" aria-hidden="true"></div>
   <div class="hero__content">
+    @await Html.PartialAsync("Site/_BrandMark", new ViewDataDictionary(ViewData) { ["class"] = "hero__mark", ["width"] = "72", ["height"] = "63", ["fill"] = "var(--paper)", ["steam"] = true })
     <p class="hero__eyebrow">@eyebrow</p>
     @if (isPageH1)
     {

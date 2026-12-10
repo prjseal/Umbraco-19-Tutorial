@@ -1,4 +1,8 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<object>
+@{
+    var placeholder = Umbraco.GetDictionaryValueOrDefault("Forms.EmailPlaceholder", "you@email.com");
+    var joinLabel = Umbraco.GetDictionaryValueOrDefault("Forms.Join", "Join");
+}
 <form class="newsletter__form" id="newsletter-form" novalidate>
   <label class="visually-hidden" for="newsletter-email">Email address</label>
   <input
@@ -7,11 +11,11 @@
     name="email"
     type="email"
     autocomplete="email"
-    placeholder="you@email.com"
+    placeholder="@placeholder"
     required
   >
   <button class="btn btn--ink" type="submit">
-    <span class="btn__label">Join</span>
+    <span class="btn__label">@joinLabel</span>
   </button>
 </form>
 <p class="newsletter__status" role="status" aria-live="polite"></p>

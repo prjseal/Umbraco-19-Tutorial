@@ -1,0 +1,8 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    var showBanner = Umbraco.AssignedContentItem?.SiteSettings()?.ShowClosedBanner ?? false;
+}
+@if (showBanner)
+{
+    <p class="closed-banner">@Umbraco.GetDictionaryValueOrDefault("General.CurrentlyClosed", "We're closed at the moment. Our opening hours are on the contact page.")</p>
+}

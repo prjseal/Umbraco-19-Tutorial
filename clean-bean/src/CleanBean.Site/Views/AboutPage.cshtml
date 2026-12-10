@@ -1,0 +1,24 @@
+@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.AboutPage>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    var eyebrow = Model.Eyebrow;
+    var pageTitle = Model.PageTitle;
+    if (string.IsNullOrWhiteSpace(pageTitle)) { pageTitle = Model.Name; }
+    var subtitle = Model.Subtitle;
+}
+<main id="main" class="menu-page">
+
+  <div class="menu-page-intro">
+    @if (!string.IsNullOrWhiteSpace(eyebrow))
+    {
+        <p class="section-label">@eyebrow</p>
+    }
+    <h1 class="menu-page-intro__title">@pageTitle</h1>
+    @if (!string.IsNullOrWhiteSpace(subtitle))
+    {
+        <p class="menu-page-intro__subtitle">@subtitle</p>
+    }
+  </div>
+
+</main>

@@ -36,4 +36,13 @@ public static class PublishedContentExtensions
     {
         return content.RootChildren().OfType<SiteSettings>().FirstOrDefault();
     }
+
+    /// <summary>
+    /// Home's children that are pages and aren't hidden from navigation.
+    /// Every page type has the Visibility composition; SiteSettings doesn't.
+    /// </summary>
+    public static IEnumerable<IPublishedContent> TopNavigation(this IPublishedContent? content)
+    {
+        return content.RootChildren().Where(c => c is IVisibilityComposition { UmbracoNaviHide: false });
+    }
 }

@@ -1,68 +1,56 @@
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="/" aria-label="Clean Bean — home">
-        <svg class="brand__mark brand__mark--tall" viewBox="-12 -62 220 192" width="40" height="35" aria-hidden="true">
-          <rect x="0" y="0" width="150" height="26" rx="3" fill="var(--ink)"/>
-          <rect x="8" y="30" width="134" height="26" rx="3" fill="var(--ink)"/>
-          <rect x="16" y="60" width="118" height="26" rx="3" fill="var(--accent)"/>
-          <rect x="24" y="90" width="102" height="30" rx="3" fill="var(--ink)"/>
-          <path d="M150 46 C 195 46, 195 90, 150 90" stroke="var(--ink)" stroke-width="10" fill="none" stroke-linecap="round"/>
-          <path d="M45 -14 C 40 -28, 55 -32, 50 -46" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
-          <path d="M75 -14 C 70 -30, 85 -34, 80 -50" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
-          <path d="M105 -14 C 100 -28, 115 -32, 110 -46" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
-        </svg>
-        <span class="brand__word">Clean Bean</span>
-      </a>
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@using Umbraco.Cms.Core.Models
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="@Model?.Root()?.Url()" aria-label="Clean Bean, home">
+      @await Html.PartialAsync("Site/_BrandMark", new ViewDataDictionary(ViewData) { ["class"] = "brand__mark brand__mark--tall", ["width"] = "40", ["height"] = "35", ["fill"] = "var(--ink)", ["steam"] = true })
+      <span class="brand__word">Clean Bean</span>
+    </a>
 
-      <div class="site-header__right">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-          <span class="nav-toggle__box">
-            <span class="nav-toggle__bar"></span>
-            <span class="nav-toggle__bar"></span>
-            <span class="nav-toggle__bar"></span>
-          </span>
-          <span class="nav-toggle__label">Menu</span>
-        </button>
-      </div>
-
-      <nav id="primary-nav" class="site-nav" aria-label="Primary">
-        <ul>
-          <li>
-            <div class="site-nav__parent">
-              <a href="menu.html">Menu</a>
-              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="menu-submenu">
-                <svg class="submenu-toggle__chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
-                  <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="visually-hidden">Menu submenu</span>
-              </button>
-            </div>
-            <ul id="menu-submenu" class="site-nav__sub">
-              <li><a href="menu.html#food-heading">Food</a></li>
-              <li><a href="menu.html#drinks-heading">Drinks</a></li>
-            </ul>
-          </li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="about.html">About</a></li>
-          <li>
-            <div class="site-nav__parent">
-              <a href="contact.html">Contact</a>
-              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="contact-submenu">
-                <svg class="submenu-toggle__chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
-                  <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="visually-hidden">Contact submenu</span>
-              </button>
-            </div>
-            <ul id="contact-submenu" class="site-nav__sub">
-              <li><a href="contact.html#location-heading">Location</a></li>
-              <li><a href="contact.html#opening-times-heading">Opening times</a></li>
-            </ul>
-          </li>
-          <li><a href="logo-variations.html">Brand</a></li>
-          <li><a href="sections.html">Sections</a></li>
-          <li><a href="login.html">Log in</a></li>
-        </ul>
-      </nav>
+    <div class="site-header__right">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle__box">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </span>
+        <span class="nav-toggle__label">@Umbraco.GetDictionaryValueOrDefault("Navigation.Menu", "Menu")</span>
+      </button>
     </div>
-  </header>
+
+    <nav id="primary-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        @foreach (var navItem in Model?.TopNavigation() ?? Enumerable.Empty<IPublishedContent>())
+        {
+            var isCurrent = Model is not null && navItem.Key == Model.Key;
+            var subLinks = (navItem as INavigationComposition)?.SubMenuLinks;
+            if (subLinks is not null && subLinks.Any())
+            {
+                var submenuId = $"{navItem.UrlSegment}-submenu";
+                <li>
+                  <div class="site-nav__parent">
+                    <a href="@navItem.Url()" aria-current="@(isCurrent ? "page" : null)">@navItem.Name</a>
+                    <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="@submenuId">
+                      <svg class="submenu-toggle__chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
+                        <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <span class="visually-hidden">@(navItem.Name) submenu</span>
+                    </button>
+                  </div>
+                  <ul id="@submenuId" class="site-nav__sub">
+                    @foreach (var link in subLinks)
+                    {
+                        <li><a href="@link.Url">@link.Name</a></li>
+                    }
+                  </ul>
+                </li>
+            }
+            else
+            {
+                <li><a href="@navItem.Url()" aria-current="@(isCurrent ? "page" : null)">@navItem.Name</a></li>
+            }
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
