@@ -2,14 +2,17 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.MemberDashboardPage>
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
 @inject Umbraco.Cms.Core.Security.IMemberManager MemberManager
+@inject CleanBean.Site.Services.OrderService OrderService
 @{
     // The member dashboard behind Public Access (Customers group): it greets
-    // the member by name and shows their saved usual. Messages and recent
-    // orders join it in episodes 32 and 33.
+    // the member by name, shows their saved usual with a button to order it,
+    // and lists their recent orders from Clean Bean's own table. Messages
+    // join it in episode 33.
     ViewData["header"] = "member";
 
     var rootChildren = Model.RootChildren().ToList();
     var usualOrderPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "usualOrderPage");
+    var placeOrderPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "placeOrderPage");
     var menuPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "menuPage");
     var homeUrl = Model.Root()?.Url();
 
@@ -24,6 +27,9 @@
     var savedDrinkName = string.IsNullOrWhiteSpace(savedDrink)
         ? null
         : Guid.TryParse(savedDrink, out var savedDrinkKey) ? Model.FindDrink(savedDrinkKey)?.Name : savedDrink;
+
+    // Only this member's own orders: the service is always given their key.
+    var recentOrders = currentMember is null ? [] : OrderService.ForMember(currentMember.Key, 3);
 
     var memberName = currentMember?.Name;
     var firstName = string.IsNullOrWhiteSpace(memberName) ? "there" : memberName.Trim().Split(' ')[0];
@@ -56,6 +62,38 @@
           ["noteClass"] = "dashboard-card__meta",
           ["drinkName"] = savedDrinkName,
       })
+      @if (placeOrderPage is not null)
+      {
+          <a class="btn btn--ink dashboard-card__cta" href="@placeOrderPage.Url()">
+            <span class="btn__label">Order your usual</span>
+          </a>
+      }
+    </section>
+
+    <section class="dashboard-card dashboard-card--wide" aria-labelledby="orders-heading">
+      <div class="dashboard-card__header">
+        <h2 id="orders-heading">Recent orders</h2>
+      </div>
+      @if (recentOrders.Count == 0)
+      {
+          <p class="dashboard-card__preview">Nothing ordered yet. Your orders and their progress show up here.</p>
+      }
+      else
+      {
+          <ul class="order-list">
+            @foreach (var order in recentOrders)
+            {
+                var statusClass = "order-status order-status--" + order.Status.ToLowerInvariant();
+                <li class="order-list__item">
+                  <div>
+                    <p class="order-list__drink">@order.Size @order.DrinkName</p>
+                    <p class="dashboard-card__meta">Pickup @order.Pickup.ToLowerInvariant() · ordered <time datetime="@CafeTime.Iso(order.CreatedUtc)">@CafeTime.Format(order.CreatedUtc)</time></p>
+                  </div>
+                  <span class="@statusClass">@Umbraco.GetDictionaryValueOrDefault("Orders.Status" + order.Status, order.Status)</span>
+                </li>
+            }
+          </ul>
+      }
     </section>
   </div>
 

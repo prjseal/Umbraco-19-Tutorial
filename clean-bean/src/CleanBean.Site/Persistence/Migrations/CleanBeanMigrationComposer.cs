@@ -55,7 +55,8 @@ public class CleanBeanMigrationHandler : INotificationAsyncHandler<UmbracoApplic
 
         var plan = new MigrationPlan(PlanName);
         plan.From(string.Empty)
-            .To<AddContactSubmissionTable>("cleanbean-contact-submission");
+            .To<AddContactSubmissionTable>("cleanbean-contact-submission")
+            .To<AddOrderTable>("cleanbean-order");
 
         var upgrader = new Upgrader(plan);
         await upgrader.ExecuteAsync(_executor, _scopeProvider, _keyValueService);

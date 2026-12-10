@@ -33,3 +33,33 @@ public class ContactService
         return row;
     }
 }
+
+public class OrderService
+{
+    private readonly IScopeProvider _scopeProvider;
+
+    public OrderService(IScopeProvider scopeProvider) => _scopeProvider = scopeProvider;
+
+    public OrderDto Place(OrderDto order)
+    {
+        order.Status = Constants.OrderOptions.Received;
+        order.CreatedUtc = order.UpdatedUtc = DateTime.UtcNow;
+
+        using IScope scope = _scopeProvider.CreateScope();
+        scope.Database.Insert(order);
+        scope.Complete();
+        return order;
+    }
+
+    /// <summary>A member's own orders, newest first.</summary>
+    public IReadOnlyList<OrderDto> ForMember(Guid memberKey, int take)
+    {
+        using IScope scope = _scopeProvider.CreateScope(autoComplete: true);
+        Sql<ISqlContext> sql = scope.SqlContext.Sql()
+            .Select<OrderDto>()
+            .From<OrderDto>()
+            .Where<OrderDto>(x => x.MemberKey == memberKey)
+            .OrderByDescending<OrderDto>(x => x.Id);
+        return scope.Database.Fetch<OrderDto>(sql).Take(take).ToList();
+    }
+}

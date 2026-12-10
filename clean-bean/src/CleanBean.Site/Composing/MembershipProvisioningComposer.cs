@@ -31,6 +31,7 @@ public class MembershipProvisioningHandler : INotificationAsyncHandler<UmbracoAp
     [
         ("Dashboard", Constants.CleanBeanContent.DashboardPage),
         ("Your Usual", Constants.CleanBeanContent.UsualOrderPage),
+        ("Place Order", Constants.CleanBeanContent.PlaceOrderPage),
     ];
 
     private readonly IRuntimeState _runtimeState;

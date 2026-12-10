@@ -9,5 +9,6 @@ public class CafeServicesComposer : IComposer
     public void Compose(IUmbracoBuilder builder)
     {
         builder.Services.AddSingleton<ContactService>();
+        builder.Services.AddSingleton<OrderService>();
     }
 }

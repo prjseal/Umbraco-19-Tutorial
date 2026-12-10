@@ -35,3 +35,74 @@ public class ContactSubmissionDto
     [Column("createdUtc")]
     public DateTime CreatedUtc { get; set; }
 }
+
+/// <summary>
+/// An order a member placed from the Place Order page. The drink details are
+/// a snapshot of their saved usual at the time, so later edits to the usual
+/// (or the menu) don't rewrite order history.
+/// </summary>
+[TableName(TableName)]
+[PrimaryKey("id", AutoIncrement = true)]
+[ExplicitColumns]
+public class OrderDto
+{
+    public const string TableName = "cleanBeanOrder";
+
+    [Column("id")]
+    [PrimaryKeyColumn(AutoIncrement = true)]
+    public int Id { get; set; }
+
+    [Column("memberKey")]
+    [Index(IndexTypes.NonClustered, Name = "IX_cleanBeanOrder_memberKey")]
+    public Guid MemberKey { get; set; }
+
+    [Column("memberName")]
+    [Length(200)]
+    public string MemberName { get; set; } = string.Empty;
+
+    [Column("memberEmail")]
+    [Length(254)]
+    public string MemberEmail { get; set; } = string.Empty;
+
+    [Column("drinkKey")]
+    [NullSetting(NullSetting = NullSettings.Null)]
+    public Guid? DrinkKey { get; set; }
+
+    [Column("drinkName")]
+    [Length(200)]
+    public string DrinkName { get; set; } = string.Empty;
+
+    [Column("milk")]
+    [Length(30)]
+    public string Milk { get; set; } = string.Empty;
+
+    [Column("size")]
+    [Length(30)]
+    public string Size { get; set; } = string.Empty;
+
+    [Column("extraShot")]
+    public bool ExtraShot { get; set; }
+
+    [Column("addBake")]
+    public bool AddBake { get; set; }
+
+    [Column("notes")]
+    [Length(500)]
+    [NullSetting(NullSetting = NullSettings.Null)]
+    public string? Notes { get; set; }
+
+    [Column("pickup")]
+    [Length(30)]
+    public string Pickup { get; set; } = string.Empty;
+
+    /// <summary>One of <see cref="Constants.OrderOptions.Statuses"/>.</summary>
+    [Column("status")]
+    [Length(20)]
+    public string Status { get; set; } = Constants.OrderOptions.Received;
+
+    [Column("createdUtc")]
+    public DateTime CreatedUtc { get; set; }
+
+    [Column("updatedUtc")]
+    public DateTime UpdatedUtc { get; set; }
+}

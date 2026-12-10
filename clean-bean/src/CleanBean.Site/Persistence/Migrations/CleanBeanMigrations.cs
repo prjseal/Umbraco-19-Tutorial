@@ -16,3 +16,18 @@ public class AddContactSubmissionTable : AsyncMigrationBase
         return Task.CompletedTask;
     }
 }
+
+public class AddOrderTable : AsyncMigrationBase
+{
+    public AddOrderTable(IMigrationContext context) : base(context) { }
+
+    protected override Task MigrateAsync()
+    {
+        if (!TableExists(OrderDto.TableName))
+        {
+            Create.Table<OrderDto>().Do();
+        }
+
+        return Task.CompletedTask;
+    }
+}
