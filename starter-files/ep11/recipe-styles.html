@@ -1,0 +1,9 @@
+<style>
+    body { max-width: 34rem; margin: 2rem auto;
+           font-family: sans-serif; counter-reset: step; }
+    .ingredient { margin: 0.25rem 0; }
+    .step::before { counter-increment: step;
+           content: counter(step) ". "; font-weight: bold; }
+    .tip { padding: 1rem; border: 2px dashed #999; }
+    .tip--highlighted { background: #fff3c4; border-color: #e0a800; }
+</style>

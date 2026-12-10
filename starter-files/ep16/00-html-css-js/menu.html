@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu — Clean Bean</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261206.1">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="page">
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="Clean Bean — home">
+        <svg class="brand__mark brand__mark--tall" viewBox="-12 -62 220 192" width="40" height="35" aria-hidden="true">
+          <rect x="0" y="0" width="150" height="26" rx="3" fill="var(--ink)"/>
+          <rect x="8" y="30" width="134" height="26" rx="3" fill="var(--ink)"/>
+          <rect x="16" y="60" width="118" height="26" rx="3" fill="var(--accent)"/>
+          <rect x="24" y="90" width="102" height="30" rx="3" fill="var(--ink)"/>
+          <path d="M150 46 C 195 46, 195 90, 150 90" stroke="var(--ink)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M45 -14 C 40 -28, 55 -32, 50 -46" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
+          <path d="M75 -14 C 70 -30, 85 -34, 80 -50" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <path d="M105 -14 C 100 -28, 115 -32, 110 -46" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+        <span class="brand__word">Clean Bean</span>
+      </a>
+
+      <div class="site-header__right">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav-toggle__box">
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+          </span>
+          <span class="nav-toggle__label">Menu</span>
+        </button>
+      </div>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li>
+            <div class="site-nav__parent">
+              <a href="menu.html" aria-current="page">Menu</a>
+              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="menu-submenu">
+                <svg class="submenu-toggle__chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
+                  <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="visually-hidden">Menu submenu</span>
+              </button>
+            </div>
+            <ul id="menu-submenu" class="site-nav__sub">
+              <li><a href="menu.html#food-heading">Food</a></li>
+              <li><a href="menu.html#drinks-heading">Drinks</a></li>
+            </ul>
+          </li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li>
+            <div class="site-nav__parent">
+              <a href="contact.html">Contact</a>
+              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="contact-submenu">
+                <svg class="submenu-toggle__chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
+                  <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="visually-hidden">Contact submenu</span>
+              </button>
+            </div>
+            <ul id="contact-submenu" class="site-nav__sub">
+              <li><a href="contact.html#location-heading">Location</a></li>
+              <li><a href="contact.html#opening-times-heading">Opening times</a></li>
+            </ul>
+          </li>
+          <li><a href="logo-variations.html">Brand</a></li>
+          <li><a href="sections.html">Sections</a></li>
+          <li><a href="login.html">Log in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="menu-page">
+
+    <div class="menu-page-intro">
+      <p class="section-label">The full menu</p>
+      <h1 class="menu-page-intro__title">Everything on offer.</h1>
+      <p class="menu-page-intro__subtitle">Breakfast through to afternoon, hot or iced. Every kcal count is a guide — ask the counter about allergens before you order.</p>
+    </div>
+
+    <section class="menu-group" aria-labelledby="food-heading">
+      <h2 id="food-heading" class="section-label">Food</h2>
+
+      <section class="menu-category" aria-labelledby="bakery-heading">
+        <div class="menu-category__header">
+          <svg class="menu-category__icon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 8c-16 0-24 12-24 24s10 24 24 24 24-12 24-24" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M32 16c-10 0-16 8-16 16s6 16 16 16" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h3 id="bakery-heading" class="menu-category__title">Bakery</h3>
+        </div>
+        <p class="menu-category__note">Baked in-house each morning, from the pastry case.</p>
+        <ul class="menu-list">
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">01</span><span class="menu-row__name-group"><span class="menu-row__name">Cinnamon Swirl</span><span class="menu-row__meta">420 kcal</span></span><span class="menu-row__price">3.20</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">02</span><span class="menu-row__name-group"><span class="menu-row__name">Seeded Chelsea Bun</span><span class="menu-row__meta">445 kcal</span></span><span class="menu-row__price">3.40</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">03</span><span class="menu-row__name-group"><span class="menu-row__name">Butter Croissant</span><span class="menu-row__meta">310 kcal</span></span><span class="menu-row__price">2.60</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">04</span><span class="menu-row__name-group"><span class="menu-row__name">Almond Croissant</span><span class="menu-row__meta">398 kcal</span></span><span class="menu-row__price">3.10</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">05</span><span class="menu-row__name-group"><span class="menu-row__name">Sourdough Loaf <span class="menu-row__tag">VE</span></span><span class="menu-row__meta">1180 kcal whole loaf</span></span><span class="menu-row__price">4.80</span></li>
+          <li class="menu-row menu-row--compact menu-row--last"><span class="menu-row__index" aria-hidden="true">06</span><span class="menu-row__name-group"><span class="menu-row__name">Pain au Chocolat</span><span class="menu-row__meta">335 kcal</span></span><span class="menu-row__price">2.80</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-category" aria-labelledby="breakfast-heading">
+        <div class="menu-category__header">
+          <svg class="menu-category__icon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--ink)" stroke-width="4"/>
+            <ellipse cx="32" cy="34" rx="15" ry="10" fill="var(--ink)" opacity="0.15"/>
+            <circle cx="32" cy="34" r="7" fill="var(--accent)"/>
+          </svg>
+          <h3 id="breakfast-heading" class="menu-category__title">Breakfast &amp; Brunch</h3>
+        </div>
+        <p class="menu-category__note">Weekday mornings, weekend brunches.</p>
+        <ul class="menu-list">
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">01</span><span class="menu-row__name-group"><span class="menu-row__name">Bacon Bap</span><span class="menu-row__meta">514 kcal</span></span><span class="menu-row__price">5.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">02</span><span class="menu-row__name-group"><span class="menu-row__name">Cumberland Sausage Bap</span><span class="menu-row__meta">660 kcal</span></span><span class="menu-row__price">5.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">03</span><span class="menu-row__name-group"><span class="menu-row__name">Ultimate Avocado, Egg &amp; Bacon</span><span class="menu-row__meta">499 kcal</span></span><span class="menu-row__price">8.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">04</span><span class="menu-row__name-group"><span class="menu-row__name">Smashed Avocado <span class="menu-row__tag">V</span></span><span class="menu-row__meta">372 kcal</span></span><span class="menu-row__price">6.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">05</span><span class="menu-row__name-group"><span class="menu-row__name">Ultimate Avocado, Egg &amp; Halloumi</span><span class="menu-row__meta">630 kcal</span></span><span class="menu-row__price">8.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">06</span><span class="menu-row__name-group"><span class="menu-row__name">Eggs Benedict</span><span class="menu-row__meta">705 kcal</span></span><span class="menu-row__price">8.0</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">07</span><span class="menu-row__name-group"><span class="menu-row__name">Eggs Royale</span><span class="menu-row__meta">824 kcal</span></span><span class="menu-row__price">9.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">08</span><span class="menu-row__name-group"><span class="menu-row__name">Eggs Florentine <span class="menu-row__tag">V</span></span><span class="menu-row__meta">612 kcal</span></span><span class="menu-row__price">7.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">09</span><span class="menu-row__name-group"><span class="menu-row__name">Poached Eggs on Sourdough <span class="menu-row__tag">V</span></span><span class="menu-row__meta">409 kcal</span></span><span class="menu-row__price">6.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">10</span><span class="menu-row__name-group"><span class="menu-row__name">Scrambled Eggs on Sourdough <span class="menu-row__tag">V</span></span><span class="menu-row__meta">490 kcal</span></span><span class="menu-row__price">6.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">11</span><span class="menu-row__name-group"><span class="menu-row__name">Beans on Sourdough <span class="menu-row__tag">V</span></span><span class="menu-row__meta">452 kcal</span></span><span class="menu-row__price">5.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">12</span><span class="menu-row__name-group"><span class="menu-row__name">The Full English</span><span class="menu-row__meta">823 kcal</span></span><span class="menu-row__price">10.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">13</span><span class="menu-row__name-group"><span class="menu-row__name">The Full Vegetarian <span class="menu-row__tag">V</span></span><span class="menu-row__meta">824 kcal</span></span><span class="menu-row__price">10.0</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">14</span><span class="menu-row__name-group"><span class="menu-row__name">Mixed Berry Porridge <span class="menu-row__tag">V</span></span><span class="menu-row__meta">532 kcal</span></span><span class="menu-row__price">5.0</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">15</span><span class="menu-row__name-group"><span class="menu-row__name">Maple Bacon Pancakes</span><span class="menu-row__meta">718 kcal</span></span><span class="menu-row__price">8.5</span></li>
+          <li class="menu-row menu-row--compact menu-row--last"><span class="menu-row__index" aria-hidden="true">16</span><span class="menu-row__name-group"><span class="menu-row__name">Very Berry Pancakes <span class="menu-row__tag">VE</span></span><span class="menu-row__meta">516 kcal</span></span><span class="menu-row__price">7.5</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-category" aria-labelledby="bagels-heading">
+        <div class="menu-category__header">
+          <svg class="menu-category__icon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="22" fill="none" stroke="var(--ink)" stroke-width="10"/>
+            <circle cx="32" cy="32" r="8" fill="var(--paper)"/>
+          </svg>
+          <h3 id="bagels-heading" class="menu-category__title">Bagels</h3>
+        </div>
+        <p class="menu-category__note">Toasted, always.</p>
+        <ul class="menu-list">
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">01</span><span class="menu-row__name-group"><span class="menu-row__name">Chicken BLT Bagel</span><span class="menu-row__meta">414 kcal</span></span><span class="menu-row__price">6.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">02</span><span class="menu-row__name-group"><span class="menu-row__name">Tomato, Avocado &amp; Rocket Bagel <span class="menu-row__tag">V</span></span><span class="menu-row__meta">348 kcal</span></span><span class="menu-row__price">6.0</span></li>
+          <li class="menu-row menu-row--compact menu-row--last"><span class="menu-row__index" aria-hidden="true">03</span><span class="menu-row__name-group"><span class="menu-row__name">Smoked Salmon Bagel</span><span class="menu-row__meta">330 kcal</span></span><span class="menu-row__price">7.5</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-category" aria-labelledby="sourdough-heading">
+        <div class="menu-category__header">
+          <svg class="menu-category__icon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M10 40c0-14 10-24 22-24s22 10 22 24v6a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="var(--ink)"/>
+            <path d="M22 24l4 10M32 20l4 14M42 24l4 10" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <h3 id="sourdough-heading" class="menu-category__title">Sourdough &amp; Bread</h3>
+        </div>
+        <p class="menu-category__note">Baked in-house, filled to order.</p>
+        <ul class="menu-list">
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">01</span><span class="menu-row__name-group"><span class="menu-row__name">Halloumi &amp; Avocado Sourdough <span class="menu-row__tag">V</span></span><span class="menu-row__meta">568 kcal</span></span><span class="menu-row__price">7.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">02</span><span class="menu-row__name-group"><span class="menu-row__name">Pesto Chicken &amp; Nduja Sourdough</span><span class="menu-row__meta">718 kcal</span></span><span class="menu-row__price">8.5</span></li>
+          <li class="menu-row menu-row--compact menu-row--last"><span class="menu-row__index" aria-hidden="true">03</span><span class="menu-row__name-group"><span class="menu-row__name">Ham &amp; Cheese Sourdough</span><span class="menu-row__meta">494 kcal</span></span><span class="menu-row__price">6.5</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-category" aria-labelledby="jacket-heading">
+        <div class="menu-category__header">
+          <svg class="menu-category__icon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+            <ellipse cx="32" cy="36" rx="24" ry="16" fill="var(--ink)"/>
+            <rect x="26" y="20" width="12" height="8" rx="2" fill="var(--accent)"/>
+          </svg>
+          <h3 id="jacket-heading" class="menu-category__title">Jacket Potatoes</h3>
+        </div>
+        <p class="menu-category__note">Butter first, toppings second.</p>
+        <ul class="menu-list">
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">01</span><span class="menu-row__name-group"><span class="menu-row__name">Avocado &amp; Halloumi Jacket Potato <span class="menu-row__tag">V</span></span><span class="menu-row__meta">692 kcal</span></span><span class="menu-row__price">7.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">02</span><span class="menu-row__name-group"><span class="menu-row__name">Pesto Chicken Jacket Potato</span><span class="menu-row__meta">613 kcal</span></span><span class="menu-row__price">7.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">03</span><span class="menu-row__name-group"><span class="menu-row__name">Tuna Mayonnaise Jacket Potato</span><span class="menu-row__meta">540 kcal</span></span><span class="menu-row__price">6.5</span></li>
+          <li class="menu-row menu-row--compact menu-row--last"><span class="menu-row__index" aria-hidden="true">04</span><span class="menu-row__name-group"><span class="menu-row__name">Chicken Tikka Jacket Potato</span><span class="menu-row__meta">519 kcal</span></span><span class="menu-row__price">7.0</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-category" aria-labelledby="melts-heading">
+        <div class="menu-category__header">
+          <svg class="menu-category__icon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="10" y="18" width="44" height="12" rx="3" fill="var(--ink)"/>
+            <rect x="10" y="34" width="44" height="12" rx="3" fill="var(--ink)"/>
+            <path d="M16 30c4 6 8-6 12 0s8-6 12 0 8-6 12 0 8-6 12 0" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <h3 id="melts-heading" class="menu-category__title">Melts</h3>
+        </div>
+        <p class="menu-category__note">Pressed until it's properly gooey.</p>
+        <ul class="menu-list">
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">01</span><span class="menu-row__name-group"><span class="menu-row__name">Ham &amp; Cheese Melt</span><span class="menu-row__meta">643 kcal</span></span><span class="menu-row__price">6.5</span></li>
+          <li class="menu-row menu-row--compact menu-row--last"><span class="menu-row__index" aria-hidden="true">02</span><span class="menu-row__name-group"><span class="menu-row__name">Mushroom Melt <span class="menu-row__tag">V</span></span><span class="menu-row__meta">534 kcal</span></span><span class="menu-row__price">6.0</span></li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="menu-group" aria-labelledby="drinks-heading">
+      <h2 id="drinks-heading" class="section-label">Drinks</h2>
+
+      <section class="menu-category" aria-labelledby="coffee-heading">
+        <div class="menu-category__header">
+          <svg class="menu-category__icon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M14 24h30v20a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="var(--ink)"/>
+            <path d="M44 28h4a8 8 0 0 1 0 16h-4" stroke="var(--ink)" stroke-width="4" fill="none"/>
+            <path d="M20 10c-2 3 2 5 0 8M28 9c-2 3 2 5 0 8M36 10c-2 3 2 5 0 8" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <h3 id="coffee-heading" class="menu-category__title">Coffee</h3>
+        </div>
+        <p class="menu-category__note">Dialed in, cup by cup.</p>
+        <ul class="menu-list">
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">01</span><span class="menu-row__name-group"><span class="menu-row__name">Espresso</span><span class="menu-row__meta">5 kcal</span></span><span class="menu-row__price">2.6</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">02</span><span class="menu-row__name-group"><span class="menu-row__name">Cortado</span><span class="menu-row__meta">72 kcal</span></span><span class="menu-row__price">3.2</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">03</span><span class="menu-row__name-group"><span class="menu-row__name">Americano</span><span class="menu-row__meta">10 kcal</span></span><span class="menu-row__price">3.0</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">04</span><span class="menu-row__name-group"><span class="menu-row__name">Latte</span><span class="menu-row__meta">178 kcal</span></span><span class="menu-row__price">3.6</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">05</span><span class="menu-row__name-group"><span class="menu-row__name">Cappuccino</span><span class="menu-row__meta">158 kcal</span></span><span class="menu-row__price">3.6</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">06</span><span class="menu-row__name-group"><span class="menu-row__name">Flat White</span><span class="menu-row__meta">107 kcal</span></span><span class="menu-row__price">3.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">07</span><span class="menu-row__name-group"><span class="menu-row__name">Mocha</span><span class="menu-row__meta">375 kcal</span></span><span class="menu-row__price">3.9</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">08</span><span class="menu-row__name-group"><span class="menu-row__name">Hot Chocolate</span><span class="menu-row__meta">367 kcal</span></span><span class="menu-row__price">3.7</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">09</span><span class="menu-row__name-group"><span class="menu-row__name">Iced Latte</span><span class="menu-row__meta">178 kcal</span></span><span class="menu-row__price">3.8</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">10</span><span class="menu-row__name-group"><span class="menu-row__name">Iced Americano</span><span class="menu-row__meta">10 kcal</span></span><span class="menu-row__price">3.2</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">11</span><span class="menu-row__name-group"><span class="menu-row__name">Latte Frappé</span><span class="menu-row__meta">261 kcal</span></span><span class="menu-row__price">4.2</span></li>
+          <li class="menu-row menu-row--compact menu-row--last"><span class="menu-row__index" aria-hidden="true">12</span><span class="menu-row__name-group"><span class="menu-row__name">Mocha Frappé</span><span class="menu-row__meta">360 kcal</span></span><span class="menu-row__price">4.4</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-category" aria-labelledby="smoothies-heading">
+        <div class="menu-category__header">
+          <svg class="menu-category__icon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M18 20h28l-4 34a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="var(--ink)"/>
+            <rect x="30" y="6" width="4" height="20" rx="2" fill="var(--accent)" transform="rotate(12 32 16)"/>
+          </svg>
+          <h3 id="smoothies-heading" class="menu-category__title">Smoothies</h3>
+        </div>
+        <p class="menu-category__note">Blended fresh, no shortcuts.</p>
+        <ul class="menu-list">
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">01</span><span class="menu-row__name-group"><span class="menu-row__name">Mango &amp; Dragon Fruit Smoothie</span><span class="menu-row__meta">222 kcal</span></span><span class="menu-row__price">4.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">02</span><span class="menu-row__name-group"><span class="menu-row__name">Pineapple, Mango &amp; Passion Fruit Smoothie</span><span class="menu-row__meta">217 kcal</span></span><span class="menu-row__price">4.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">03</span><span class="menu-row__name-group"><span class="menu-row__name">Strawberry &amp; Banana Smoothie</span><span class="menu-row__meta">219 kcal</span></span><span class="menu-row__price">4.5</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">04</span><span class="menu-row__name-group"><span class="menu-row__name">Super Green Smoothie <span class="menu-row__tag">VE</span></span><span class="menu-row__meta">231 kcal</span></span><span class="menu-row__price">4.5</span></li>
+          <li class="menu-row menu-row--compact menu-row--last"><span class="menu-row__index" aria-hidden="true">05</span><span class="menu-row__name-group"><span class="menu-row__name">Super Berry Smoothie <span class="menu-row__tag">VE</span></span><span class="menu-row__meta">230 kcal</span></span><span class="menu-row__price">4.5</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-category" aria-labelledby="teas-heading">
+        <div class="menu-category__header">
+          <svg class="menu-category__icon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M14 34a18 12 0 0 0 36 0z" fill="var(--ink)"/>
+            <rect x="19" y="26" width="26" height="10" rx="5" fill="var(--ink)"/>
+            <path d="M45 29c8-2 12 4 7 9" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M19 31c-6 0-6 8 0 8" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <rect x="28" y="18" width="8" height="6" rx="2" fill="var(--accent)"/>
+          </svg>
+          <h3 id="teas-heading" class="menu-category__title">Teas</h3>
+        </div>
+        <p class="menu-category__note">Loose leaf, steeped properly.</p>
+        <ul class="menu-list">
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">01</span><span class="menu-row__name-group"><span class="menu-row__name">Mug of English Breakfast Tea</span><span class="menu-row__meta">0 kcal</span></span><span class="menu-row__price">2.6</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">02</span><span class="menu-row__name-group"><span class="menu-row__name">Vanilla Matcha Latte</span><span class="menu-row__meta">180 kcal</span></span><span class="menu-row__price">3.8</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">03</span><span class="menu-row__name-group"><span class="menu-row__name">Chai Latte</span><span class="menu-row__meta">227 kcal</span></span><span class="menu-row__price">3.6</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">04</span><span class="menu-row__name-group"><span class="menu-row__name">Pot of Peppermint Tea</span><span class="menu-row__meta">0 kcal</span></span><span class="menu-row__price">2.8</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">05</span><span class="menu-row__name-group"><span class="menu-row__name">Pot of Red Berry Tea</span><span class="menu-row__meta">0 kcal</span></span><span class="menu-row__price">2.8</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">06</span><span class="menu-row__name-group"><span class="menu-row__name">Pot of Apple &amp; Mint Tea</span><span class="menu-row__meta">0 kcal</span></span><span class="menu-row__price">2.8</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">07</span><span class="menu-row__name-group"><span class="menu-row__name">Pot of Chamomile Tea</span><span class="menu-row__meta">0 kcal</span></span><span class="menu-row__price">2.8</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">08</span><span class="menu-row__name-group"><span class="menu-row__name">Pot of Earl Grey Tea</span><span class="menu-row__meta">0 kcal</span></span><span class="menu-row__price">2.8</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">09</span><span class="menu-row__name-group"><span class="menu-row__name">Pot of Breakfast Tea</span><span class="menu-row__meta">0 kcal</span></span><span class="menu-row__price">2.8</span></li>
+          <li class="menu-row menu-row--compact menu-row--last"><span class="menu-row__index" aria-hidden="true">10</span><span class="menu-row__name-group"><span class="menu-row__name">Pot of Green Sencha Tea</span><span class="menu-row__meta">0 kcal</span></span><span class="menu-row__price">2.8</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-category" aria-labelledby="milkshakes-heading">
+        <div class="menu-category__header">
+          <svg class="menu-category__icon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M20 16h24l-3 36a5 5 0 0 1-5 4H28a5 5 0 0 1-5-4z" fill="var(--ink)"/>
+            <path d="M22 24c6 4 14-4 20 0" stroke="var(--paper)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="32" cy="10" r="4" fill="var(--accent)"/>
+          </svg>
+          <h3 id="milkshakes-heading" class="menu-category__title">Milkshakes</h3>
+        </div>
+        <p class="menu-category__note">Thick enough to need a spoon.</p>
+        <ul class="menu-list">
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">01</span><span class="menu-row__name-group"><span class="menu-row__name">Vanilla Milkshake</span><span class="menu-row__meta">353 kcal</span></span><span class="menu-row__price">4.4</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">02</span><span class="menu-row__name-group"><span class="menu-row__name">Chocolate Milkshake</span><span class="menu-row__meta">452 kcal</span></span><span class="menu-row__price">4.4</span></li>
+          <li class="menu-row menu-row--compact menu-row--last"><span class="menu-row__index" aria-hidden="true">03</span><span class="menu-row__name-group"><span class="menu-row__name">Strawberry Milkshake</span><span class="menu-row__meta">395 kcal</span></span><span class="menu-row__price">4.4</span></li>
+        </ul>
+      </section>
+
+      <section class="menu-category" aria-labelledby="protein-heading">
+        <div class="menu-category__header">
+          <svg class="menu-category__icon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="20" y="20" width="24" height="34" rx="6" fill="var(--ink)"/>
+            <rect x="24" y="10" width="16" height="12" rx="3" fill="var(--accent)"/>
+            <path d="M24 34h16M24 42h16" stroke="var(--paper)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h3 id="protein-heading" class="menu-category__title">Protein Shakes</h3>
+        </div>
+        <p class="menu-category__note">For the ones training before opening.</p>
+        <ul class="menu-list">
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">01</span><span class="menu-row__name-group"><span class="menu-row__name">Vanilla Matcha Protein Shake</span><span class="menu-row__meta">240 kcal</span></span><span class="menu-row__price">4.9</span></li>
+          <li class="menu-row menu-row--compact"><span class="menu-row__index" aria-hidden="true">02</span><span class="menu-row__name-group"><span class="menu-row__name">Mixed Berry Protein Shake</span><span class="menu-row__meta">209 kcal</span></span><span class="menu-row__price">4.9</span></li>
+          <li class="menu-row menu-row--compact menu-row--last"><span class="menu-row__index" aria-hidden="true">03</span><span class="menu-row__name-group"><span class="menu-row__name">Chocolate &amp; Peanut Butter Protein Shake</span><span class="menu-row__meta">311 kcal</span></span><span class="menu-row__price">4.9</span></li>
+        </ul>
+      </section>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span class="site-footer__brand">
+      <svg class="site-footer__mark" viewBox="-12 -62 220 192" width="30" height="26" aria-hidden="true">
+        <rect x="0" y="0" width="150" height="26" rx="3" fill="var(--footer-muted)"/>
+        <rect x="8" y="30" width="134" height="26" rx="3" fill="var(--footer-muted)"/>
+        <rect x="16" y="60" width="118" height="26" rx="3" fill="var(--accent)"/>
+        <rect x="24" y="90" width="102" height="30" rx="3" fill="var(--footer-muted)"/>
+        <path d="M150 46 C 195 46, 195 90, 150 90" stroke="var(--footer-muted)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </svg>
+      © 2026 Clean Bean
+    </span>
+    <nav class="site-footer__legal" aria-label="Legal">
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </nav>
+    <span>Simple coffee, done properly.</span>
+  </footer>
+
+</div>
+
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility — Clean Bean</title>
+<meta name="description" content="Clean Bean's accessibility statement: the site targets WCAG 2.2 AA, what's in place to get there, where it might fall short, and how to tell us when it does.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261206.1">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="page">
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="Clean Bean — home">
+        <svg class="brand__mark brand__mark--tall" viewBox="-12 -62 220 192" width="40" height="35" aria-hidden="true">
+          <rect x="0" y="0" width="150" height="26" rx="3" fill="var(--ink)"/>
+          <rect x="8" y="30" width="134" height="26" rx="3" fill="var(--ink)"/>
+          <rect x="16" y="60" width="118" height="26" rx="3" fill="var(--accent)"/>
+          <rect x="24" y="90" width="102" height="30" rx="3" fill="var(--ink)"/>
+          <path d="M150 46 C 195 46, 195 90, 150 90" stroke="var(--ink)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M45 -14 C 40 -28, 55 -32, 50 -46" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
+          <path d="M75 -14 C 70 -30, 85 -34, 80 -50" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <path d="M105 -14 C 100 -28, 115 -32, 110 -46" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+        <span class="brand__word">Clean Bean</span>
+      </a>
+
+      <div class="site-header__right">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav-toggle__box">
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+          </span>
+          <span class="nav-toggle__label">Menu</span>
+        </button>
+      </div>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li>
+            <div class="site-nav__parent">
+              <a href="menu.html">Menu</a>
+              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="menu-submenu">
+                <svg class="submenu-toggle__chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
+                  <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="visually-hidden">Menu submenu</span>
+              </button>
+            </div>
+            <ul id="menu-submenu" class="site-nav__sub">
+              <li><a href="menu.html#food-heading">Food</a></li>
+              <li><a href="menu.html#drinks-heading">Drinks</a></li>
+            </ul>
+          </li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li>
+            <div class="site-nav__parent">
+              <a href="contact.html">Contact</a>
+              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="contact-submenu">
+                <svg class="submenu-toggle__chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
+                  <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="visually-hidden">Contact submenu</span>
+              </button>
+            </div>
+            <ul id="contact-submenu" class="site-nav__sub">
+              <li><a href="contact.html#location-heading">Location</a></li>
+              <li><a href="contact.html#opening-times-heading">Opening times</a></li>
+            </ul>
+          </li>
+          <li><a href="logo-variations.html">Brand</a></li>
+          <li><a href="sections.html">Sections</a></li>
+          <li><a href="login.html">Log in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="menu-page menu-page--reading">
+
+    <div class="menu-page-intro">
+      <p class="section-label">Accessibility</p>
+      <h1 class="menu-page-intro__title">Accessibility statement</h1>
+      <p class="menu-page-intro__subtitle">The café is open to everyone, and the website should be too — whatever browser, device, or assistive technology you use.</p>
+      <p class="menu-page-intro__meta">Last updated <time datetime="2026-07-30">30 July 2026</time></p>
+    </div>
+
+    <section class="page-section" aria-labelledby="commitment-heading">
+      <h2 id="commitment-heading" class="section-label">Our commitment</h2>
+      <p class="page-section__title">Built to WCAG 2.2 AA.</p>
+      <div class="prose">
+        <p>This site aims to meet the <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.2</a> at level AA. That's not a badge we're chasing — a café that's open to everyone should have a website that is too, and it's the standard the Equality Act 2010 expects reasonable adjustments to live up to.</p>
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="in-place-heading">
+      <h2 id="in-place-heading" class="section-label">What's in place</h2>
+      <p class="page-section__title">How the site works for you.</p>
+      <div class="prose">
+        <p>Accessibility here is built in, not bolted on:</p>
+        <ul>
+          <li>Semantic HTML throughout — proper landmarks, one heading structure per page, and a skip link straight to the content.</li>
+          <li>Everything works with a keyboard, including the full-screen mobile menu, which manages focus properly and closes on Escape.</li>
+          <li>Focus is always visible, on light backgrounds and dark ones alike.</li>
+          <li>Every text and background colour pairing is checked against the AA contrast thresholds.</li>
+          <li>Status messages — like a form telling you what happened — are announced to screen readers as they appear.</li>
+          <li>All animation respects your system's reduced-motion setting, and nothing breaks or goes missing with motion off.</li>
+          <li>Images carry meaningful alternative text, and the photo lightbox was chosen partly for its keyboard and screen-reader support.</li>
+          <li>Every page is checked by an automated axe-core audit (WCAG A and AA rules) on every change — a failure blocks the change from shipping.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="limitations-heading">
+      <h2 id="limitations-heading" class="section-label">Known limitations</h2>
+      <p class="page-section__title">Where it might fall short.</p>
+      <div class="prose">
+        <p>Automated checks catch a lot, but not everything a person using the site would. A few things worth being upfront about:</p>
+        <ul>
+          <li>The interactive map is deliberately hidden from assistive technology — the address, directions, and opening times beside it carry the same information as plain text, which is more useful than a pannable tile grid.</li>
+          <li>The map and the photo lightbox are third-party components. We've themed and tested them, but their internals aren't ours.</li>
+        </ul>
+        <p>If you hit something not on this list, that's a gap in our testing — we'd genuinely like to know.</p>
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading" class="section-label">Feedback</h2>
+      <p class="page-section__title">Tell us if something's broken.</p>
+      <div class="prose">
+        <p>If any part of this site doesn't work for you, email <a href="mailto:hello@cleanbean.example">hello@cleanbean.example</a> or call <a href="tel:+442079460857">020 7946 0857</a>. We'll get you whatever you were after another way, then fix the page itself.</p>
+        <p>If you're unhappy with how we respond, the <a href="https://www.equalityadvisoryservice.com" target="_blank" rel="noopener">Equality Advisory and Support Service (EASS)</a> can advise on your rights under the Equality Act 2010.</p>
+      </div>
+    </section>
+
+    <section class="page-section" aria-label="Spotted a problem">
+      <div class="cta-banner">
+        <div>
+          <h2 class="cta-banner__heading">Spotted a problem?</h2>
+          <p class="cta-banner__body">Tell us where it tripped you up and we'll fix it properly — not with a workaround.</p>
+        </div>
+        <a class="btn btn--ink" href="contact.html">Get in touch</a>
+      </div>
+    </section>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Accessibility — Clean Bean",
+      "description": "Clean Bean's accessibility statement: the site targets WCAG 2.2 AA, what's in place to get there, where it might fall short, and how to tell us when it does.",
+      "dateModified": "2026-07-30"
+    }
+    </script>
+
+  </main>
+
+  <footer class="site-footer">
+    <span class="site-footer__brand">
+      <svg class="site-footer__mark" viewBox="-12 -62 220 192" width="30" height="26" aria-hidden="true">
+        <rect x="0" y="0" width="150" height="26" rx="3" fill="var(--footer-muted)"/>
+        <rect x="8" y="30" width="134" height="26" rx="3" fill="var(--footer-muted)"/>
+        <rect x="16" y="60" width="118" height="26" rx="3" fill="var(--accent)"/>
+        <rect x="24" y="90" width="102" height="30" rx="3" fill="var(--footer-muted)"/>
+        <path d="M150 46 C 195 46, 195 90, 150 90" stroke="var(--footer-muted)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </svg>
+      © 2026 Clean Bean
+    </span>
+    <nav class="site-footer__legal" aria-label="Legal">
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </nav>
+    <span>Simple coffee, done properly.</span>
+  </footer>
+
+</div>
+
+<script src="nav.js"></script>
+</body>
+</html>

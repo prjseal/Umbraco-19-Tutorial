@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f2efe6"/>
+  <g stroke="#962c41" stroke-width="2.5" fill="none" opacity="0.7">
+    <path d="M70 120 C 66 100, 74 90, 70 70"/>
+    <path d="M200 120 C 196 100, 204 90, 200 70"/>
+    <path d="M330 120 C 326 100, 334 90, 330 70"/>
+  </g>
+  <g stroke="#17203f" stroke-width="5">
+    <line x1="20" y1="150" x2="380" y2="150"/>
+    <line x1="20" y1="245" x2="380" y2="245"/>
+    <line x1="20" y1="340" x2="380" y2="340"/>
+  </g>
+  <g stroke="#5a6485" stroke-width="2.5">
+    <line x1="45" y1="150" x2="45" y2="340"/>
+    <line x1="115" y1="150" x2="115" y2="340"/>
+    <line x1="185" y1="150" x2="185" y2="340"/>
+    <line x1="255" y1="150" x2="255" y2="340"/>
+    <line x1="325" y1="150" x2="325" y2="340"/>
+    <line x1="355" y1="150" x2="355" y2="340"/>
+  </g>
+  <g fill="#e29caa">
+    <ellipse cx="70" cy="140" rx="34" ry="20"/>
+    <ellipse cx="200" cy="140" rx="34" ry="20"/>
+    <ellipse cx="330" cy="140" rx="34" ry="20"/>
+  </g>
+  <g fill="#3a4360">
+    <ellipse cx="135" cy="235" rx="30" ry="17"/>
+    <ellipse cx="265" cy="235" rx="30" ry="17"/>
+  </g>
+  <g fill="#17203f">
+    <ellipse cx="100" cy="330" rx="30" ry="17"/>
+    <ellipse cx="230" cy="330" rx="30" ry="17"/>
+    <ellipse cx="300" cy="330" rx="30" ry="17"/>
+  </g>
+</svg>

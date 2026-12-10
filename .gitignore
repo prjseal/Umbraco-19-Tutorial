@@ -1,0 +1,20 @@
+# Build output
+bin/
+obj/
+node_modules/
+
+# Your own login: never commit it
+appsettings.Local.json
+
+# Umbraco's working files
+umbraco/Data/TEMP/
+umbraco/Logs/
+*.sqlite.db-shm
+*.sqlite.db-wal
+
+# Editors and operating systems
+.vs/
+.idea/
+*.user
+.DS_Store
+Thumbs.db

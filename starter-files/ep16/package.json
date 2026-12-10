@@ -1,0 +1,18 @@
+{
+  "name": "clean-bean-site",
+  "private": true,
+  "scripts": {
+    "build:css": "esbuild 00-html-css-js/css/main.css --bundle --charset=utf8 --loader:.png=empty --external:/fonts/* --banner:css=\"/* GENERATED — do not edit. Source: 00-html-css-js/css/. Build: npm run build:css */\" --outfile=00-html-css-js/style.css",
+    "watch:css": "npm run build:css -- --watch",
+    "build:js": "esbuild 00-html-css-js/js/*.js --bundle --charset=utf8 --format=iife --banner:js=\"/* GENERATED — do not edit. Source: 00-html-css-js/js/. Build: npm run build:js */\" --outdir=00-html-css-js --outbase=00-html-css-js/js",
+    "watch:js": "npm run build:js -- --watch",
+    "build:site": "node tools/build-site-assets.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  },
+  "dependencies": {
+    "leaflet": "1.9.4",
+    "photoswipe": "5.4.4"
+  }
+}
