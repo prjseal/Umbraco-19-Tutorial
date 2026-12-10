@@ -20,7 +20,7 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 {
 	/// <summary>Home Page</summary>
 	[PublishedModel("homePage")]
-	public partial class HomePage : PublishedContentModel
+	public partial class HomePage : PublishedContentModel, INavigationComposition, IOpenGraphComposition, IPageContentComposition, IPageHeaderComposition, ISeoComposition, IVisibilityComposition
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -48,5 +48,98 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		}
 
 		// properties
+
+		///<summary>
+		/// Sub-menu Links: The links in the drop-down under this page's menu item.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("subMenuLinks")]
+		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link> SubMenuLinks => global::Umbraco.Cms.Web.Common.PublishedModels.NavigationComposition.GetSubMenuLinks(this, _publishedValueFallback);
+
+		///<summary>
+		/// OG Image: The picture on the share card. 1200 by 630 works best.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("ogImage")]
+		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops OgImage => global::Umbraco.Cms.Web.Common.PublishedModels.OpenGraphComposition.GetOgImage(this, _publishedValueFallback);
+
+		///<summary>
+		/// OG Title: The title when the page is shared. Falls back to the meta title, then the page name.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("ogTitle")]
+		public virtual string OgTitle => global::Umbraco.Cms.Web.Common.PublishedModels.OpenGraphComposition.GetOgTitle(this, _publishedValueFallback);
+
+		///<summary>
+		/// Eyebrow: The small line above the title.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("eyebrow")]
+		public virtual string Eyebrow => global::Umbraco.Cms.Web.Common.PublishedModels.PageHeaderComposition.GetEyebrow(this, _publishedValueFallback);
+
+		///<summary>
+		/// Page Title: The page's main heading. Leave it empty to use the page name.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("pageTitle")]
+		public virtual string PageTitle => global::Umbraco.Cms.Web.Common.PublishedModels.PageHeaderComposition.GetPageTitle(this, _publishedValueFallback);
+
+		///<summary>
+		/// Subtitle: The short paragraph under the title.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("subtitle")]
+		public virtual string Subtitle => global::Umbraco.Cms.Web.Common.PublishedModels.PageHeaderComposition.GetSubtitle(this, _publishedValueFallback);
+
+		///<summary>
+		/// Canonical URL Override: A full address, only when this page copies another. Most pages leave it empty.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("canonicalUrlOverride")]
+		public virtual string CanonicalUrlOverride => global::Umbraco.Cms.Web.Common.PublishedModels.SeoComposition.GetCanonicalUrlOverride(this, _publishedValueFallback);
+
+		///<summary>
+		/// Meta Description: The summary search engines show.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("metaDescription")]
+		public virtual string MetaDescription => global::Umbraco.Cms.Web.Common.PublishedModels.SeoComposition.GetMetaDescription(this, _publishedValueFallback);
+
+		///<summary>
+		/// Meta Title: Overrides the page name in the browser tab and search results.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("metaTitle")]
+		public virtual string MetaTitle => global::Umbraco.Cms.Web.Common.PublishedModels.SeoComposition.GetMetaTitle(this, _publishedValueFallback);
+
+		///<summary>
+		/// No Follow: Tell search engines not to follow the links on this page.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[ImplementPropertyType("noFollow")]
+		public virtual bool NoFollow => global::Umbraco.Cms.Web.Common.PublishedModels.SeoComposition.GetNoFollow(this, _publishedValueFallback);
+
+		///<summary>
+		/// No Index: Keep this page out of search engines. Leave it off for normal pages.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[ImplementPropertyType("noIndex")]
+		public virtual bool NoIndex => global::Umbraco.Cms.Web.Common.PublishedModels.SeoComposition.GetNoIndex(this, _publishedValueFallback);
+
+		///<summary>
+		/// Hide from Navigation: Keeps this page out of the top menu.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[ImplementPropertyType("umbracoNaviHide")]
+		public virtual bool UmbracoNaviHide => global::Umbraco.Cms.Web.Common.PublishedModels.VisibilityComposition.GetUmbracoNaviHide(this, _publishedValueFallback);
 	}
 }
