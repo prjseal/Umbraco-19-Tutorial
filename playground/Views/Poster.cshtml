@@ -1,0 +1,16 @@
+@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Poster>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>@Model.Name</title>
+    <link rel="stylesheet" href="/css/poster.css">
+</head>
+<body>
+    @await Html.GetBlockGridHtmlAsync(Model.PosterContent)
+</body>
+</html>
