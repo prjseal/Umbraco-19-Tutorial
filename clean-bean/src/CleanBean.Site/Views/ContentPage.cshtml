@@ -63,4 +63,13 @@
 
   @await Html.GetBlockGridHtmlAsync(Model.PageContent)
 
+  @if (hasGallery)
+  {
+      @await Html.PartialAsync("StructuredData/_ImageGallery")
+  }
+  else
+  {
+      @await Html.PartialAsync("StructuredData/_WebPage")
+  }
+
 </main>
