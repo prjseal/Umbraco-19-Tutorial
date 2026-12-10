@@ -1,0 +1,17 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<object>
+<form class="newsletter__form" id="newsletter-form" novalidate>
+  <label class="visually-hidden" for="newsletter-email">Email address</label>
+  <input
+    class="newsletter__input"
+    id="newsletter-email"
+    name="email"
+    type="email"
+    autocomplete="email"
+    placeholder="you@email.com"
+    required
+  >
+  <button class="btn btn--ink" type="submit">
+    <span class="btn__label">Join</span>
+  </button>
+</form>
+<p class="newsletter__status" role="status" aria-live="polite"></p>

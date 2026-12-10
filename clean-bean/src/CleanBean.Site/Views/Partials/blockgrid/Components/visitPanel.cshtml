@@ -1,0 +1,19 @@
+@using Umbraco.Cms.Core.Models.Blocks
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<BlockGridItem<VisitPanel>>
+@{
+    var flip = false;
+    var siteSettings = Umbraco.AssignedContentItem?.SiteSettings();
+    var address = siteSettings is not null
+        ? $"{siteSettings.StreetAddress}, {siteSettings.AddressLocality}"
+        : null;
+    var headingId = "heading-" + Model.ContentKey.ToString("N")[..8];
+
+    var isFirstVisit = !Context.Items.ContainsKey("visitPanelIdUsed");
+    Context.Items["visitPanelIdUsed"] = true;
+}
+<section class="visit@(flip ? " visit--flip" : "")" id="@(isFirstVisit ? "visit" : null)" aria-labelledby="@headingId">
+  <p class="section-label">Visit</p>
+  <h2 id="@headingId" class="visit__address">@address</h2>
+  @await Html.PartialAsync("Shared/_OpeningHours")
+  @await Html.PartialAsync("Shared/_VisitMap")
+</section>

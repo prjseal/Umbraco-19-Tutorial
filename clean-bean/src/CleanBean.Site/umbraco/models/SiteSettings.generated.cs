@@ -74,6 +74,14 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		public virtual string HoursFootnote => this.Value<string>(_publishedValueFallback, "hoursFootnote");
 
 		///<summary>
+		/// Larger Map Link: The View larger map link under the map.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("largerMapLink")]
+		public virtual global::Umbraco.Cms.Core.Models.Link LargerMapLink => this.Value<global::Umbraco.Cms.Core.Models.Link>(_publishedValueFallback, "largerMapLink");
+
+		///<summary>
 		/// Latitude: 51.5056
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
@@ -88,6 +96,22 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("longitude")]
 		public virtual string Longitude => this.Value<string>(_publishedValueFallback, "longitude");
+
+		///<summary>
+		/// Newsletter Body: The line under the heading.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("newsletterBody")]
+		public virtual string NewsletterBody => this.Value<string>(_publishedValueFallback, "newsletterBody");
+
+		///<summary>
+		/// Newsletter Heading: The newsletter block shows this wherever it is placed.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("newsletterHeading")]
+		public virtual string NewsletterHeading => this.Value<string>(_publishedValueFallback, "newsletterHeading");
 
 		///<summary>
 		/// Opening Hours: One row for each span of days.

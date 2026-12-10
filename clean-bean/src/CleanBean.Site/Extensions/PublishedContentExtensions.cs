@@ -1,5 +1,8 @@
 using System.Net;
 using Microsoft.AspNetCore.Html;
+using Umbraco.Cms.Core.Models.PublishedContent;
+using Umbraco.Cms.Web.Common.PublishedModels;
+using Umbraco.Extensions;
 
 namespace CleanBean.Site.Extensions;
 
@@ -19,5 +22,18 @@ public static class PublishedContentExtensions
 
         var encoded = WebUtility.HtmlEncode(value).Replace("\r\n", "\n").Replace("\n", "<br>");
         return new HtmlString(encoded);
+    }
+
+    /// <summary>Home's direct children.</summary>
+    public static IEnumerable<IPublishedContent> RootChildren(this IPublishedContent? content)
+    {
+        var root = content?.Root();
+        return root?.Children() ?? [];
+    }
+
+    /// <summary>The site's one SiteSettings node: Home's first child of that type.</summary>
+    public static SiteSettings? SiteSettings(this IPublishedContent? content)
+    {
+        return content.RootChildren().OfType<SiteSettings>().FirstOrDefault();
     }
 }

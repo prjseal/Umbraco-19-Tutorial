@@ -1,0 +1,14 @@
+@using Umbraco.Cms.Core.Models
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<object>
+@{
+    var largerMapLink = Umbraco.AssignedContentItem?.SiteSettings()?.LargerMapLink;
+}
+<div class="visit__map">
+  <div id="visit-map" class="visit__map-frame" aria-hidden="true"></div>
+  @if (largerMapLink is not null)
+  {
+      <p class="visit__map-link">
+        <a class="text-link" href="@largerMapLink.Url" target="_blank" rel="noopener">@largerMapLink.Name</a>
+      </p>
+  }
+</div>
