@@ -3,15 +3,27 @@
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
 @inject Umbraco.Cms.Core.Security.IMemberManager MemberManager
 @{
-    // The member dashboard, a first version: it greets the member by name.
-    // Episode 31 adds the cards (your usual, messages, recent orders).
+    // The member dashboard behind Public Access (Customers group): it greets
+    // the member by name and shows their saved usual. Messages and recent
+    // orders join it in episodes 32 and 33.
     ViewData["header"] = "member";
 
     var rootChildren = Model.RootChildren().ToList();
+    var usualOrderPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "usualOrderPage");
     var menuPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "menuPage");
     var homeUrl = Model.Root()?.Url();
 
     var currentMember = await MemberManager.GetCurrentMemberAsync();
+    var publishedMember = currentMember is null ? null : MemberManager.AsPublishedMember(currentMember);
+
+    // usualDrink holds a MenuItem element key (or an old display name), so
+    // the page turns it into a name here, for _UsualSummary.
+    // The member is read by alias on purpose: UsualOrderSurfaceController writes
+    // these properties with SetValue on IMember, which has no typed model.
+    var savedDrink = publishedMember?.Value<string>("usualDrink");
+    var savedDrinkName = string.IsNullOrWhiteSpace(savedDrink)
+        ? null
+        : Guid.TryParse(savedDrink, out var savedDrinkKey) ? Model.FindDrink(savedDrinkKey)?.Name : savedDrink;
 
     var memberName = currentMember?.Name;
     var firstName = string.IsNullOrWhiteSpace(memberName) ? "there" : memberName.Trim().Split(' ')[0];
@@ -27,6 +39,24 @@
     <p class="section-label">@eyebrow</p>
     <h1 class="member-title">Welcome back, @(firstName).</h1>
     <p class="member-subtitle">@subtitle</p>
+  </div>
+
+  <div class="dashboard-grid">
+    <section class="dashboard-card" aria-labelledby="usual-heading">
+      <div class="dashboard-card__header">
+        <h2 id="usual-heading">Your usual</h2>
+        @if (usualOrderPage is not null)
+        {
+            <a class="text-link text-link--small" href="@usualOrderPage.Url()">Edit →</a>
+        }
+      </div>
+      @await Html.PartialAsync("Site/_UsualSummary", publishedMember, new ViewDataDictionary(ViewData)
+      {
+          ["summaryClass"] = "dashboard-card__order",
+          ["noteClass"] = "dashboard-card__meta",
+          ["drinkName"] = savedDrinkName,
+      })
+    </section>
   </div>
 
   <nav class="dashboard-links" aria-label="Quick links">

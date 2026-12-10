@@ -3,6 +3,7 @@
 @{
     var rootChildren = Model?.RootChildren() ?? Enumerable.Empty<IPublishedContent>();
     var dashboardPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "memberDashboardPage");
+    var usualOrderPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "usualOrderPage");
     var homeUrl = Model?.Root()?.Url();
     var currentAlias = Model?.ContentType.Alias;
 }
@@ -29,6 +30,10 @@
         @if (dashboardPage is not null)
         {
             <li><a href="@dashboardPage.Url()" aria-current="@(currentAlias == "memberDashboardPage" ? "page" : null)">Dashboard</a></li>
+        }
+        @if (usualOrderPage is not null)
+        {
+            <li><a href="@usualOrderPage.Url()" aria-current="@(currentAlias == "usualOrderPage" ? "page" : null)">Your usual</a></li>
         }
         <li>
           @using (Html.BeginUmbracoForm<MemberAuthSurfaceController>(nameof(MemberAuthSurfaceController.HandleLogout), null, new { @class = "member-nav__logout-form" }))

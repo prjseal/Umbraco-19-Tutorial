@@ -54,6 +54,20 @@ public static class PublishedContentExtensions
     }
 
     /// <summary>
+    /// Parses one of the Menu page's category Block Lists (FoodCategories /
+    /// DrinksCategories, picked by <paramref name="categories"/>): each menuCategory block becomes its title plus the
+    /// published Library MenuItem elements its Element Picker resolves to
+    /// (deleted/unpublished picks drop out in the converter). Empty when the
+    /// menu page or the property is missing.
+    /// </summary>
+    public static IReadOnlyList<(string Title, IReadOnlyList<IPublishedElement> Items)> MenuCategories(this IPublishedContent? content, Func<MenuPage, BlockListModel?> categories)
+    {
+        return content.MenuCategoryEntries(categories)
+            .Select(category => (category.Title, category.Items))
+            .ToList();
+    }
+
+    /// <summary>
     /// One of the Menu page's category Block Lists (FoodCategories or
     /// DrinksCategories, picked by <paramref name="categories"/>): each
     /// category's title, its heading's id on the Menu page ("heading-" and
@@ -97,5 +111,17 @@ public static class PublishedContentExtensions
                 pending.Push(child);
             }
         }
+    }
+
+    /// <summary>The Menu page's drinks categories: what the usual order form offers.</summary>
+    public static IReadOnlyList<(string Title, IReadOnlyList<IPublishedElement> Items)> DrinkCategories(this IPublishedContent? content)
+    {
+        return content.MenuCategories(menu => menu.DrinksCategories);
+    }
+
+    /// <summary>The drinks-menu MenuItem with the given element key, or null.</summary>
+    public static IPublishedElement? FindDrink(this IPublishedContent? content, Guid key)
+    {
+        return content.DrinkCategories().SelectMany(c => c.Items).FirstOrDefault(item => item.Key == key);
     }
 }

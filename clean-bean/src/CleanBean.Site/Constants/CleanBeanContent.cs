@@ -9,6 +9,7 @@ public static class CleanBeanContent
     public static readonly Guid HomePage = new("203dfdb0-112f-439b-8bbf-cd4b36bd8129");
     public static readonly Guid LoginPage = new("7eec42b4-1b77-47b7-80ff-7f345685667d");
     public static readonly Guid DashboardPage = new("573b6468-a6da-4481-8cbb-cb37bf56f7f4");
+    public static readonly Guid UsualOrderPage = new("ad05a98e-9f32-4b1a-89b9-9363ed0330d3");
     public static readonly Guid ResetPasswordPage = new("3bc75e02-50fc-4c9f-8509-2f245adc2583");
 
     /// <summary>Member group gating the member area; role name == group name.</summary>

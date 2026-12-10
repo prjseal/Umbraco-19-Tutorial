@@ -56,5 +56,51 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("umbracoMemberComments")]
 		public virtual string UmbracoMemberComments => this.Value<string>(_publishedValueFallback, "umbracoMemberComments");
+
+		///<summary>
+		/// Usual Add Bake: A Morning Bake with the drink.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[ImplementPropertyType("usualAddBake")]
+		public virtual bool UsualAddBake => this.Value<bool>(_publishedValueFallback, "usualAddBake");
+
+		///<summary>
+		/// Usual Drink: The drink, saved as its key in the Library.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("usualDrink")]
+		public virtual string UsualDrink => this.Value<string>(_publishedValueFallback, "usualDrink");
+
+		///<summary>
+		/// Usual Extra Shot: An extra espresso shot.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[ImplementPropertyType("usualExtraShot")]
+		public virtual bool UsualExtraShot => this.Value<bool>(_publishedValueFallback, "usualExtraShot");
+
+		///<summary>
+		/// Usual Milk: Whole, Oat, Almond or None.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("usualMilk")]
+		public virtual string UsualMilk => this.Value<string>(_publishedValueFallback, "usualMilk");
+
+		///<summary>
+		/// Usual Notes: Notes for the barista.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("usualNotes")]
+		public virtual string UsualNotes => this.Value<string>(_publishedValueFallback, "usualNotes");
+
+		///<summary>
+		/// Usual Size: Regular or Large.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("usualSize")]
+		public virtual string UsualSize => this.Value<string>(_publishedValueFallback, "usualSize");
 	}
 }
