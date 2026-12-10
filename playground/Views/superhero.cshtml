@@ -1,0 +1,59 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Superhero>
+@{
+    Layout = null;
+    var cardClass = "card";
+    if (Model.IsAvillain)
+    {
+        cardClass = "card villain";
+    }
+    var others = Umbraco.ContentAtRoot()
+        .OfType<Superhero>()
+        .Where(x => x.Id != Model.Id);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>@Model.Name</title>
+    <style>
+        body { font-family: sans-serif; background: #eef1f5; }
+        .card { max-width: 340px; padding: 24px;
+                background: #fff; border: 6px solid #2a6fdb;
+                border-radius: 16px; }
+        .card.villain { background: #f3e8f8;
+                border-color: #7a1fa2; }
+        .badge, .secret { display: inline-block; color: #fff;
+                padding: 4px 10px; border-radius: 99px; }
+        .badge { background: #7a1fa2; }
+        .secret { background: #c0392b; }
+    </style>
+</head>
+<body>
+    <article class="@cardClass">
+        @if (Model.IsAvillain)
+        {
+            <p class="badge">Villain</p>
+        }
+        <h1>@Model.Name</h1>
+        <p>Superpower: @Model.Superpower</p>
+        @if (string.IsNullOrWhiteSpace(Model.Weakness))
+        {
+            <p class="secret">Top secret</p>
+        }
+        else
+        {
+            <p>Weakness: @Model.Weakness</p>
+        }
+        <p>@Model.OriginStory</p>
+        <p><em>@Model.Catchphrase</em></p>
+    </article>
+    <h2>More heroes</h2>
+    <ul>
+        @foreach (var hero in others)
+        {
+            <li><a href="@hero.Url()">@hero.Name</a>: @hero.Superpower</li>
+        }
+    </ul>
+</body>
+</html>
