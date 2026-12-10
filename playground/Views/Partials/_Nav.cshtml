@@ -1,0 +1,17 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    var navItems = Model.Root().Children()
+        .OfType<Enclosure>().Where(x => !x.UmbracoNaviHide);
+}
+<nav class="zoo-nav" aria-label="Main">
+    <ul>
+        @foreach (var navItem in navItems)
+        {
+            var current = navItem.Id == Model.Id ? "page" : null;
+            <li>
+                <a href="@navItem.Url()"
+                   aria-current="@current">@navItem.Name</a>
+            </li>
+        }
+    </ul>
+</nav>

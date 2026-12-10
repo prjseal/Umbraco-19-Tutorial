@@ -1,36 +1,11 @@
-﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@using Umbraco.Cms.Web.Common.PublishedModels;
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Animal>
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
 @{
-    Layout = null;
     var enclosure = Model.Parent();
-    var navItems = Model.Root().Children()
-        .OfType<Enclosure>().Where(x => !x.UmbracoNaviHide);
     var photo = Model.Photo;
 }
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>@Model.Name</title>
-</head>
-<body>
-    <nav class="zoo-nav" aria-label="Main">
-        <ul>
-            @foreach (var navItem in navItems)
-            {
-                <li><a href="@navItem.Url()">@navItem.Name</a></li>
-            }
-        </ul>
-    </nav>
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-        <ol>
-            @foreach (var crumb in Model.AncestorsOrSelf().Reverse())
-            {
-                <li><a href="@crumb.Url()">@crumb.Name</a></li>
-            }
-        </ol>
-    </nav>
+    @await Html.PartialAsync("_Breadcrumb")
     <h1>@Model.Name</h1>
     @if (photo != null)
     {
@@ -59,5 +34,3 @@
     {
         <p>Lives in <a href="@enclosure.Url()">@enclosure.Name</a></p>
     }
-</body>
-</html>

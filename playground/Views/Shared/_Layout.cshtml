@@ -1,0 +1,16 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>@Model.Name</title>
+    <link rel="stylesheet" href="/css/zoo.css">
+</head>
+<body>
+    @await Html.PartialAsync("_Header")
+    <main>
+        @RenderBody()
+    </main>
+    @await Html.PartialAsync("_Footer")
+</body>
+</html>

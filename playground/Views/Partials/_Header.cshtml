@@ -1,0 +1,8 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    var headerClass = ViewData["headerClass"];
+}
+<header class="zoo-header @headerClass">
+    <a href="@Model.Root().Url()">@Model.Root().Name</a>
+    @await Html.PartialAsync("_Nav")
+</header>

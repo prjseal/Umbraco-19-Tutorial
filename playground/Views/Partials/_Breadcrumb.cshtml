@@ -1,0 +1,9 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+        @foreach (var crumb in Model.AncestorsOrSelf().Reverse())
+        {
+            <li><a href="@crumb.Url()">@crumb.Name</a></li>
+        }
+    </ol>
+</nav>
