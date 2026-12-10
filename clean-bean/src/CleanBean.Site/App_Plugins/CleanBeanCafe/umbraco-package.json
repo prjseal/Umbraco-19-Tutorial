@@ -1,0 +1,47 @@
+{
+  "$schema": "../../umbraco-package-schema.json",
+  "name": "Clean Bean Café",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "section",
+      "alias": "CleanBean.Section.Cafe",
+      "name": "Café",
+      "weight": 50,
+      "meta": {
+        "label": "Café",
+        "pathname": "cafe"
+      }
+    },
+    {
+      "type": "dashboard",
+      "alias": "CleanBean.Dashboard.Orders",
+      "name": "Café orders",
+      "element": "/App_Plugins/CleanBeanCafe/cafe-orders.js",
+      "elementName": "clean-bean-cafe-orders",
+      "weight": 20,
+      "meta": {
+        "label": "Orders",
+        "pathname": "orders"
+      },
+      "conditions": [
+        { "alias": "Umb.Condition.SectionAlias", "match": "CleanBean.Section.Cafe" }
+      ]
+    },
+    {
+      "type": "dashboard",
+      "alias": "CleanBean.Dashboard.Messages",
+      "name": "Café messages",
+      "element": "/App_Plugins/CleanBeanCafe/cafe-messages.js",
+      "elementName": "clean-bean-cafe-messages",
+      "weight": 10,
+      "meta": {
+        "label": "Messages",
+        "pathname": "messages"
+      },
+      "conditions": [
+        { "alias": "Umb.Condition.SectionAlias", "match": "CleanBean.Section.Cafe" }
+      ]
+    }
+  ]
+}

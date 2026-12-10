@@ -63,6 +63,19 @@ public class OrderService
         return scope.Database.Fetch<OrderDto>(sql).Take(take).ToList();
     }
 
+    /// <summary>Every order, newest first, optionally only those with one status (staff side).</summary>
+    public IReadOnlyList<OrderDto> All(string? status, int take)
+    {
+        using IScope scope = _scopeProvider.CreateScope(autoComplete: true);
+        Sql<ISqlContext> sql = scope.SqlContext.Sql().Select<OrderDto>().From<OrderDto>();
+        if (!string.IsNullOrEmpty(status))
+        {
+            sql = sql.Where<OrderDto>(x => x.Status == status);
+        }
+
+        return scope.Database.Fetch<OrderDto>(sql.OrderByDescending<OrderDto>(x => x.Id)).Take(take).ToList();
+    }
+
     /// <summary>Deletes every order a member placed (their account was closed).</summary>
     public int DeleteForMember(Guid memberKey)
     {
@@ -71,7 +84,44 @@ public class OrderService
         scope.Complete();
         return deleted;
     }
+
+    /// <summary>
+    /// Moves an order to <paramref name="status"/>, which must be the next step
+    /// after its current one (Received → Ready → Collected). Returns the result
+    /// and the order (null when no order has that id).
+    /// </summary>
+    public (StatusChange Result, OrderDto? Order) SetStatus(int id, string status)
+    {
+        using IScope scope = _scopeProvider.CreateScope();
+        OrderDto? order = scope.Database.SingleOrDefaultById<OrderDto>(id);
+        if (order is null)
+        {
+            return (StatusChange.NotFound, null);
+        }
+
+        if (Constants.OrderOptions.Next(order.Status) != status)
+        {
+            return (StatusChange.NotNextStep, order);
+        }
+
+        order.Status = status;
+        order.UpdatedUtc = DateTime.UtcNow;
+        scope.Database.Update(order);
+        scope.Complete();
+        return (StatusChange.Changed, order);
+    }
 }
+
+/// <summary>What <see cref="OrderService.SetStatus"/> did.</summary>
+public enum StatusChange
+{
+    Changed,
+    NotFound,
+    NotNextStep,
+}
+
+/// <summary>One row per member in the staff inbox's thread list.</summary>
+public record ThreadSummary(Guid MemberKey, string LastBody, bool LastFromStaff, DateTime LastUtc, int UnreadByStaff, int MessageCount);
 
 public class MessageService
 {
@@ -93,6 +143,17 @@ public class MessageService
 
     public MessageDto SendFromMember(Guid memberKey, string body)
         => Insert(new MessageDto { MemberKey = memberKey, Body = body, FromStaff = false });
+
+    public MessageDto ReplyFromStaff(Guid memberKey, Guid staffUserKey, string staffName, string body)
+        => Insert(new MessageDto
+        {
+            MemberKey = memberKey,
+            Body = body,
+            FromStaff = true,
+            StaffUserKey = staffUserKey,
+            StaffName = staffName,
+            // Writing a reply means staff have read the thread.
+        });
 
     /// <summary>Deletes a member's whole thread (their account was closed).</summary>
     public int DeleteForMember(Guid memberKey)
@@ -117,6 +178,38 @@ public class MessageService
     /// <summary>Marks every staff reply in the member's thread as read by them. Returns how many changed.</summary>
     public int MarkReadByMember(Guid memberKey)
         => MarkRead(memberKey, fromStaff: true, "readByMemberUtc");
+
+    /// <summary>Marks every member message in the thread as read by staff.</summary>
+    public int MarkReadByStaff(Guid memberKey)
+        => MarkRead(memberKey, fromStaff: false, "readByStaffUtc");
+
+    /// <summary>
+    /// One summary per thread for the staff inbox, newest activity first.
+    /// Built in memory from the whole table, which is fine at a single café's
+    /// volume; a busier site would group in SQL instead.
+    /// </summary>
+    public IReadOnlyList<ThreadSummary> Threads()
+    {
+        using IScope scope = _scopeProvider.CreateScope(autoComplete: true);
+        List<MessageDto> all = scope.Database.Fetch<MessageDto>(
+            scope.SqlContext.Sql().Select<MessageDto>().From<MessageDto>().OrderBy<MessageDto>(x => x.Id));
+
+        return all
+            .GroupBy(m => m.MemberKey)
+            .Select(g =>
+            {
+                MessageDto last = g.Last();
+                return new ThreadSummary(
+                    g.Key,
+                    last.Body,
+                    last.FromStaff,
+                    last.CreatedUtc,
+                    g.Count(m => !m.FromStaff && m.ReadByStaffUtc == null),
+                    g.Count());
+            })
+            .OrderByDescending(t => t.LastUtc)
+            .ToList();
+    }
 
     private MessageDto Insert(MessageDto message)
     {
