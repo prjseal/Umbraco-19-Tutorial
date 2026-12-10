@@ -30,6 +30,7 @@ public class MembershipProvisioningHandler : INotificationAsyncHandler<UmbracoAp
     private static readonly (string Name, Guid Key)[] ProtectedPages =
     [
         ("Dashboard", Constants.CleanBeanContent.DashboardPage),
+        ("Messages", Constants.CleanBeanContent.MessagesPage),
         ("Your Usual", Constants.CleanBeanContent.UsualOrderPage),
         ("Place Order", Constants.CleanBeanContent.PlaceOrderPage),
     ];

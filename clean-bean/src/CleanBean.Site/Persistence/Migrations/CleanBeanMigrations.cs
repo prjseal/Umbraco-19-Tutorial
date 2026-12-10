@@ -31,3 +31,18 @@ public class AddOrderTable : AsyncMigrationBase
         return Task.CompletedTask;
     }
 }
+
+public class AddMessageTable : AsyncMigrationBase
+{
+    public AddMessageTable(IMigrationContext context) : base(context) { }
+
+    protected override Task MigrateAsync()
+    {
+        if (!TableExists(MessageDto.TableName))
+        {
+            Create.Table<MessageDto>().Do();
+        }
+
+        return Task.CompletedTask;
+    }
+}

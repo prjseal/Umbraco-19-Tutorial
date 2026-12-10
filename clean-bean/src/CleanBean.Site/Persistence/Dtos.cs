@@ -106,3 +106,50 @@ public class OrderDto
     [Column("updatedUtc")]
     public DateTime UpdatedUtc { get; set; }
 }
+
+/// <summary>
+/// One message in a member's thread with the café. A thread is every
+/// message with the same member key; staff replies have FromStaff set.
+/// </summary>
+[TableName(TableName)]
+[PrimaryKey("id", AutoIncrement = true)]
+[ExplicitColumns]
+public class MessageDto
+{
+    public const string TableName = "cleanBeanMessage";
+
+    [Column("id")]
+    [PrimaryKeyColumn(AutoIncrement = true)]
+    public int Id { get; set; }
+
+    [Column("memberKey")]
+    [Index(IndexTypes.NonClustered, Name = "IX_cleanBeanMessage_memberKey")]
+    public Guid MemberKey { get; set; }
+
+    [Column("fromStaff")]
+    public bool FromStaff { get; set; }
+
+    [Column("staffUserKey")]
+    [NullSetting(NullSetting = NullSettings.Null)]
+    public Guid? StaffUserKey { get; set; }
+
+    [Column("staffName")]
+    [Length(200)]
+    [NullSetting(NullSetting = NullSettings.Null)]
+    public string? StaffName { get; set; }
+
+    [Column("body")]
+    [SpecialDbType(SpecialDbTypes.NVARCHARMAX)]
+    public string Body { get; set; } = string.Empty;
+
+    [Column("createdUtc")]
+    public DateTime CreatedUtc { get; set; }
+
+    [Column("readByMemberUtc")]
+    [NullSetting(NullSetting = NullSettings.Null)]
+    public DateTime? ReadByMemberUtc { get; set; }
+
+    [Column("readByStaffUtc")]
+    [NullSetting(NullSetting = NullSettings.Null)]
+    public DateTime? ReadByStaffUtc { get; set; }
+}

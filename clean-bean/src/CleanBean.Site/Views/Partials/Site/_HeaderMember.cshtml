@@ -1,11 +1,22 @@
 ﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
 @using CleanBean.Site.Controllers
+@inject Umbraco.Cms.Core.Security.IMemberManager MemberManager
+@inject CleanBean.Site.Services.MessageService MessageService
 @{
     var rootChildren = Model?.RootChildren() ?? Enumerable.Empty<IPublishedContent>();
     var dashboardPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "memberDashboardPage");
+    var messagesPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "messagesPage");
     var usualOrderPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "usualOrderPage");
     var homeUrl = Model?.Root()?.Url();
     var currentAlias = Model?.ContentType.Alias;
+
+    // Staff replies the member hasn't read yet. The Messages page marks them
+    // read before the layout renders this header, so the badge clears there.
+    var currentMember = await MemberManager.GetCurrentMemberAsync();
+    var unread = currentMember is null ? 0 : MessageService.UnreadByMember(currentMember.Key);
+    var messagesLabel = Html.Raw(unread > 0
+        ? $"Messages <span class=\"nav-badge\">{unread}<span class=\"visually-hidden\"> unread</span></span>"
+        : "Messages");
 }
 <header class="site-header member-header">
   <div class="site-header__inner">
@@ -30,6 +41,10 @@
         @if (dashboardPage is not null)
         {
             <li><a href="@dashboardPage.Url()" aria-current="@(currentAlias == "memberDashboardPage" ? "page" : null)">Dashboard</a></li>
+        }
+        @if (messagesPage is not null)
+        {
+            <li><a href="@messagesPage.Url()" aria-current="@(currentAlias == "messagesPage" ? "page" : null)">@messagesLabel</a></li>
         }
         @if (usualOrderPage is not null)
         {
