@@ -22,6 +22,10 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 	/// <summary>Page Content Composition</summary>
 	public partial interface IPageContentComposition : IPublishedContent
 	{
+		/// <summary>Page Content</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		global::Umbraco.Cms.Core.Models.Blocks.BlockGridModel PageContent { get; }
 	}
 
 	/// <summary>Page Content Composition</summary>
@@ -54,5 +58,18 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		}
 
 		// properties
+
+		///<summary>
+		/// Page Content: Build the page from blocks.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("pageContent")]
+		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockGridModel PageContent => GetPageContent(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Page Content</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static global::Umbraco.Cms.Core.Models.Blocks.BlockGridModel GetPageContent(IPageContentComposition that, IPublishedValueFallback publishedValueFallback) => that.Value<global::Umbraco.Cms.Core.Models.Blocks.BlockGridModel>(publishedValueFallback, "pageContent");
 	}
 }

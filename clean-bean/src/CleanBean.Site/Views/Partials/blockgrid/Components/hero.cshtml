@@ -1,0 +1,32 @@
+@using Umbraco.Cms.Core.Models
+@using Umbraco.Cms.Core.Models.Blocks
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<BlockGridItem<Hero>>
+@{
+    var content = Model.Content;
+    var image = content.Image;
+    var eyebrow = content.Eyebrow;
+    var heading = content.Heading;
+
+    var isFirstRootBlock = ViewData["isFirstRootBlock"] as bool? ?? false;
+    var isHomePage = Umbraco.AssignedContentItem?.ContentType.Alias == "homePage";
+    var isPageH1 = isFirstRootBlock && isHomePage;
+    var headingId = "heading-" + Model.ContentKey.ToString("N")[..8];
+}
+<section class="hero" aria-labelledby="@headingId">
+  @if (image is not null)
+  {
+      <img class="hero__image" src="@image.GetCropUrl(width: 1168, furtherOptions: "format=webp")" alt="" fetchpriority="high">
+  }
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <div class="hero__content">
+    <p class="hero__eyebrow">@eyebrow</p>
+    @if (isPageH1)
+    {
+        <h1 id="@headingId" class="hero__title">@heading.NewlinesToBreaks()</h1>
+    }
+    else
+    {
+        <h2 id="@headingId" class="hero__title">@heading.NewlinesToBreaks()</h2>
+    }
+  </div>
+</section>
