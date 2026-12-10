@@ -7,6 +7,7 @@
     var index = ViewData["index"] as int? ?? 1;
     var compact = ViewData["compact"] as bool? ?? false;
     var isLast = ViewData["isLast"] as bool? ?? false;
+    var hideIndex = ViewData["hideIndex"] as bool? ?? false;
 
     var name = Model.Name;
     var price = Model.Price;
@@ -14,7 +15,7 @@
     var kcalNote = Model.KilocalorieNote;
     var dietaryTag = Model.DietaryTag;
 
-    var rowClass = "menu-row" + (compact ? " menu-row--compact" : "") + (isLast ? " menu-row--last" : "");
+    var rowClass = "menu-row" + (compact ? " menu-row--compact" : "") + (isLast ? " menu-row--last" : "") + (hideIndex ? " menu-row--no-index" : "");
     var tagLabel = dietaryTag == "VE"
         ? Umbraco.GetDictionaryValueOrDefault("Menu.Vegan", "Vegan")
         : dietaryTag == "V"
@@ -22,7 +23,10 @@
             : null;
 }
 <li class="@rowClass">
-  <span class="menu-row__index" aria-hidden="true">@index.ToString("D2")</span>
+  @if (!hideIndex)
+  {
+      <span class="menu-row__index" aria-hidden="true">@index.ToString("D2")</span>
+  }
   @if (compact)
   {
       <span class="menu-row__name-group">
