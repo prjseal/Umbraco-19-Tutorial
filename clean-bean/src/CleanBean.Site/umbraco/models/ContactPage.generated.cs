@@ -50,6 +50,14 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		// properties
 
 		///<summary>
+		/// Directions: How to find us, under the address. The address itself comes from Site Settings.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("directionsBody")]
+		public virtual global::Umbraco.Cms.Core.Strings.IHtmlEncodedString DirectionsBody => this.Value<global::Umbraco.Cms.Core.Strings.IHtmlEncodedString>(_publishedValueFallback, "directionsBody");
+
+		///<summary>
 		/// Sub-menu Links: The links in the drop-down under this page's menu item.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
