@@ -20,7 +20,7 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 {
 	/// <summary>About Page</summary>
 	[PublishedModel("aboutPage")]
-	public partial class AboutPage : PublishedContentModel, INavigationComposition, IOpenGraphComposition, IPageHeaderComposition, ISeoComposition, IVisibilityComposition
+	public partial class AboutPage : PublishedContentModel, INavigationComposition, IOpenGraphComposition, IPageContentComposition, IPageHeaderComposition, ISeoComposition, IVisibilityComposition
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -72,6 +72,14 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("ogTitle")]
 		public virtual string OgTitle => global::Umbraco.Cms.Web.Common.PublishedModels.OpenGraphComposition.GetOgTitle(this, _publishedValueFallback);
+
+		///<summary>
+		/// Page Content: Build the page from blocks.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("pageContent")]
+		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockGridModel PageContent => global::Umbraco.Cms.Web.Common.PublishedModels.PageContentComposition.GetPageContent(this, _publishedValueFallback);
 
 		///<summary>
 		/// Eyebrow: The small line above the title.

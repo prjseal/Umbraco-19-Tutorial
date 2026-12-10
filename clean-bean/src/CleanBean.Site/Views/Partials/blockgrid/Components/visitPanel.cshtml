@@ -1,7 +1,7 @@
 @using Umbraco.Cms.Core.Models.Blocks
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<BlockGridItem<VisitPanel>>
 @{
-    var flip = false;
+    var flip = (Model.Settings as VisitPanelSettings)?.Flip == true;
     var siteSettings = Umbraco.AssignedContentItem?.SiteSettings();
     var address = siteSettings is not null
         ? $"{siteSettings.StreetAddress}, {siteSettings.AddressLocality}"

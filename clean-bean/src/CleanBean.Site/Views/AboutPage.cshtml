@@ -2,6 +2,8 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.AboutPage>
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
 @{
+    ViewData["shell"] = "page";
+
     var eyebrow = Model.Eyebrow;
     var pageTitle = Model.PageTitle;
     if (string.IsNullOrWhiteSpace(pageTitle)) { pageTitle = Model.Name; }
@@ -20,5 +22,7 @@
         <p class="menu-page-intro__subtitle">@subtitle</p>
     }
   </div>
+
+  @await Html.GetBlockGridHtmlAsync(Model.PageContent)
 
 </main>
