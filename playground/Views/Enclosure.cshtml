@@ -36,7 +36,16 @@
     <ul>
         @foreach (var animal in animals)
         {
-            <li><a href="@animal.Url()">@animal.Name</a></li>
+            var thumb = animal.Photo;
+            <li>
+                @if (thumb != null)
+                {
+                    var small = thumb.GetCropUrl(width: 120,
+                        height: 120, furtherOptions: "format=webp");
+                    <img src="@small" alt="">
+                }
+                <a href="@animal.Url()">@animal.Name</a>
+            </li>
         }
     </ul>
 </body>

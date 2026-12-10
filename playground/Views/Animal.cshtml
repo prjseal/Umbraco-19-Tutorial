@@ -6,6 +6,7 @@
     var enclosure = Model.Parent();
     var navItems = Model.Root().Children()
         .OfType<Enclosure>().Where(x => !x.UmbracoNaviHide);
+    var photo = Model.Photo;
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -31,6 +32,22 @@
         </ol>
     </nav>
     <h1>@Model.Name</h1>
+    @if (photo != null)
+    {
+        var alt = (photo.Content as Image)?.AltText;
+        var wide = photo.GetCropUrl(cropAlias: "wide",
+            useCropDimensions: true,
+            furtherOptions: "format=webp");
+        var square = photo.GetCropUrl(cropAlias: "square",
+            useCropDimensions: true,
+            furtherOptions: "format=webp");
+        var portrait = photo.GetCropUrl(cropAlias: "portrait",
+            useCropDimensions: true,
+            furtherOptions: "format=webp");
+        <img src="@wide" alt="@alt">
+        <img src="@square" alt="">
+        <img src="@portrait" alt="">
+    }
     @if (Model.CurrentlyAsleep)
     {
         <p>Shh. Do not disturb.</p>
