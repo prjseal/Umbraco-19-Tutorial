@@ -1,9 +1,19 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    var seo = Model as ISeoComposition;
+    var title = string.IsNullOrWhiteSpace(seo?.MetaTitle)
+        ? Model.Name : seo.MetaTitle;
+    var metaDescription = seo?.MetaDescription;
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>@Model.Name</title>
+    <title>@title</title>
+    @if (!string.IsNullOrWhiteSpace(metaDescription))
+    {
+        <meta name="description" content="@metaDescription">
+    }
     <link rel="stylesheet" href="/css/zoo.css">
 </head>
 <body>
