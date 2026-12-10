@@ -19,7 +19,14 @@
 <section class="hero" aria-labelledby="@headingId">
   @if (image is not null)
   {
-      <img class="hero__image" src="@image.GetCropUrl(width: 1168, furtherOptions: "format=webp")" alt="" fetchpriority="high">
+      @await Html.PartialAsync("Shared/_ResponsiveImage", image, new ViewDataDictionary(ViewData)
+      {
+          ["cssClass"] = "hero__image",
+          ["widths"] = new[] { 480, 800, 1168 },
+          ["sizes"] = "(max-width: 767px) 100vw, 75vw",
+          ["eager"] = isFirstRootBlock,
+          ["fetchPriorityHigh"] = isFirstRootBlock,
+      })
   }
   <div class="hero__overlay" aria-hidden="true"></div>
   <div class="hero__content">

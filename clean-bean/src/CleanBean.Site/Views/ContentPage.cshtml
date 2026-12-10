@@ -1,0 +1,36 @@
+@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.ContentPage>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@using Umbraco.Cms.Core.Models.Blocks
+@{
+    var eyebrow = Model.Eyebrow;
+    var pageTitle = Model.PageTitle;
+    if (string.IsNullOrWhiteSpace(pageTitle)) { pageTitle = Model.Name; }
+    var subtitle = Model.Subtitle;
+
+    var photoCount = Model.PageContent?
+        .Select(b => b.Content)
+        .OfType<Gallery>()
+        .Sum(g => g.Items?.Count() ?? 0) ?? 0;
+}
+<main id="main" class="menu-page">
+
+  <div class="menu-page-intro">
+    @if (!string.IsNullOrWhiteSpace(eyebrow))
+    {
+        <p class="section-label">@eyebrow</p>
+    }
+    <h1 class="menu-page-intro__title">@pageTitle</h1>
+    @if (!string.IsNullOrWhiteSpace(subtitle))
+    {
+        <p class="menu-page-intro__subtitle">@subtitle</p>
+    }
+    @if (photoCount > 0)
+    {
+        <p class="menu-page-intro__meta">@photoCount photos</p>
+    }
+  </div>
+
+  @await Html.GetBlockGridHtmlAsync(Model.PageContent)
+
+</main>
