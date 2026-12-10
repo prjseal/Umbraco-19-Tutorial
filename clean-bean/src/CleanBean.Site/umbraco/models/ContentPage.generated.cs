@@ -50,6 +50,13 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		// properties
 
 		///<summary>
+		/// Last Updated: The date on the Last updated line, for the legal pages. Leave it empty to hide the line.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
+		[ImplementPropertyType("lastUpdated")]
+		public virtual global::System.DateTime LastUpdated => this.Value<global::System.DateTime>(_publishedValueFallback, "lastUpdated");
+
+		///<summary>
 		/// Sub-menu Links: The links in the drop-down under this page's menu item.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "19.0.0-rc3+bc598ec")]
