@@ -1,0 +1,42 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@using CleanBean.Site.Controllers
+@{
+    var rootChildren = Model?.RootChildren() ?? Enumerable.Empty<IPublishedContent>();
+    var dashboardPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "memberDashboardPage");
+    var homeUrl = Model?.Root()?.Url();
+    var currentAlias = Model?.ContentType.Alias;
+}
+<header class="site-header member-header">
+  <div class="site-header__inner">
+    <a class="brand" href="@(dashboardPage?.Url() ?? homeUrl)" aria-label="Clean Bean, home">
+      @await Html.PartialAsync("Site/_BrandMark", new ViewDataDictionary(ViewData) { ["class"] = "brand__mark brand__mark--tall", ["width"] = "40", ["height"] = "35", ["fill"] = "var(--ink)", ["steam"] = true })
+      <span class="brand__word">Clean Bean</span>
+    </a>
+
+    <div class="site-header__right">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="member-nav">
+        <span class="nav-toggle__box">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </span>
+        <span class="nav-toggle__label">@Umbraco.GetDictionaryValueOrDefault("Navigation.Menu", "Menu")</span>
+      </button>
+    </div>
+
+    <nav id="member-nav" class="site-nav member-nav" aria-label="Account">
+      <ul>
+        @if (dashboardPage is not null)
+        {
+            <li><a href="@dashboardPage.Url()" aria-current="@(currentAlias == "memberDashboardPage" ? "page" : null)">Dashboard</a></li>
+        }
+        <li>
+          @using (Html.BeginUmbracoForm<MemberAuthSurfaceController>(nameof(MemberAuthSurfaceController.HandleLogout), null, new { @class = "member-nav__logout-form" }))
+          {
+              <button class="member-nav__logout" type="submit">@Umbraco.GetDictionaryValueOrDefault("Members.LogOut", "Log out")</button>
+          }
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

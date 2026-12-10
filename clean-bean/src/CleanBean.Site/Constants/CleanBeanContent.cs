@@ -1,0 +1,18 @@
+namespace CleanBean.Site.Constants;
+
+/// <summary>
+/// Content keys the code needs. Each one comes from that page's uSync file
+/// (uSync/v19/Content), so every clone of the repository has the same keys.
+/// </summary>
+public static class CleanBeanContent
+{
+    public static readonly Guid HomePage = new("203dfdb0-112f-439b-8bbf-cd4b36bd8129");
+    public static readonly Guid LoginPage = new("7eec42b4-1b77-47b7-80ff-7f345685667d");
+    public static readonly Guid DashboardPage = new("573b6468-a6da-4481-8cbb-cb37bf56f7f4");
+
+    /// <summary>Member group gating the member area; role name == group name.</summary>
+    public const string CustomersGroup = "Customers";
+
+    /// <summary>The stock member type's alias. Registration creates plain Members.</summary>
+    public const string MemberTypeAlias = "Member";
+}

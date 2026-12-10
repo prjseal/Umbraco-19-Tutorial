@@ -3,6 +3,7 @@
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
 @using Umbraco.Cms.Core.Models.Blocks
 @{
+    ViewData["header"] = "public";
     var pageContent = Model.PageContent;
     var pageShellAliases = new HashSet<string> { "contentSection", "faq", "cta", "gallery" };
     var isPageShell = pageContent is null || pageContent.All(b => pageShellAliases.Contains(b.Content.ContentType.Alias));

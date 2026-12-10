@@ -1,5 +1,12 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
 @using Umbraco.Cms.Core.Models
+@inject Umbraco.Cms.Core.Security.IMemberManager MemberManager
+@{
+    var rootChildren = Model?.RootChildren() ?? Enumerable.Empty<IPublishedContent>();
+    var loginPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "loginPage");
+    var dashboardPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "memberDashboardPage");
+    var isLoggedIn = MemberManager.IsLoggedIn();
+}
 <header class="site-header">
   <div class="site-header__inner">
     <a class="brand" href="@Model?.Root()?.Url()" aria-label="Clean Bean, home">
@@ -49,6 +56,14 @@
             {
                 <li><a href="@navItem.Url()" aria-current="@(isCurrent ? "page" : null)">@navItem.Name</a></li>
             }
+        }
+        @if (isLoggedIn && dashboardPage is not null)
+        {
+            <li><a href="@dashboardPage.Url()">@Umbraco.GetDictionaryValueOrDefault("Members.Account", "Your account")</a></li>
+        }
+        else if (loginPage is not null)
+        {
+            <li><a href="@loginPage.Url()">@Umbraco.GetDictionaryValueOrDefault("Members.LogIn", "Log in")</a></li>
         }
       </ul>
     </nav>

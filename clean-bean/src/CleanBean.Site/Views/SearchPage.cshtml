@@ -3,6 +3,7 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<SearchPage>
 @inject ISiteSearchService SiteSearch
 @{
+    ViewData["header"] = "public";
     // The menu page's shell, the .field and .btn form pattern and the menu
     // rows, plus css/pages/search.css for the filters and cards.
     // Everything is a GET form: the filter buttons sit outside the <form>

@@ -1,0 +1,40 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.MemberDashboardPage>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@inject Umbraco.Cms.Core.Security.IMemberManager MemberManager
+@{
+    // The member dashboard, a first version: it greets the member by name.
+    // Episode 31 adds the cards (your usual, messages, recent orders).
+    ViewData["header"] = "member";
+
+    var rootChildren = Model.RootChildren().ToList();
+    var menuPage = rootChildren.FirstOrDefault(c => c.ContentType.Alias == "menuPage");
+    var homeUrl = Model.Root()?.Url();
+
+    var currentMember = await MemberManager.GetCurrentMemberAsync();
+
+    var memberName = currentMember?.Name;
+    var firstName = string.IsNullOrWhiteSpace(memberName) ? "there" : memberName.Trim().Split(' ')[0];
+
+    var eyebrow = Model.Eyebrow;
+    if (string.IsNullOrWhiteSpace(eyebrow)) { eyebrow = "Dashboard"; }
+    var subtitle = Model.Subtitle;
+    if (string.IsNullOrWhiteSpace(subtitle)) { subtitle = "Here's what's new since your last visit."; }
+}
+<main id="main" class="member-main">
+
+  <div class="member-intro">
+    <p class="section-label">@eyebrow</p>
+    <h1 class="member-title">Welcome back, @(firstName).</h1>
+    <p class="member-subtitle">@subtitle</p>
+  </div>
+
+  <nav class="dashboard-links" aria-label="Quick links">
+    @if (menuPage is not null)
+    {
+        <a class="text-link dashboard-links__item" href="@menuPage.Url()">Browse the full menu →</a>
+    }
+    <a class="text-link dashboard-links__item" href="@homeUrl#visit">Opening hours &amp; location →</a>
+  </nav>
+
+</main>

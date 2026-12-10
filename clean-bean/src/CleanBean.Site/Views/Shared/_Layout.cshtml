@@ -1,4 +1,9 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    // ViewData["header"] is "public" (the default), "member" or "auth".
+    // Each page's view sets it, and it picks the header and the scripts.
+    var header = ViewData["header"] as string ?? "public";
+}
 <!doctype html>
 <html lang="en">
 <head>
@@ -18,7 +23,18 @@
 
 @await Html.PartialAsync("Site/_ClosedBanner")
 
-@await Html.PartialAsync("Site/_HeaderPublic")
+@if (header == "member")
+{
+    @await Html.PartialAsync("Site/_HeaderMember")
+}
+else if (header == "auth")
+{
+    @await Html.PartialAsync("Site/_HeaderAuth")
+}
+else
+{
+    @await Html.PartialAsync("Site/_HeaderPublic")
+}
 
 @RenderBody()
 
@@ -26,8 +42,20 @@
 
 </div>
 
-<script src="~/nav.js" asp-append-version="true"></script>
-<script src="~/script.js" asp-append-version="true"></script>
-<script src="~/gallery.js" asp-append-version="true"></script>
+@if (header == "member")
+{
+    <script src="~/nav.js" asp-append-version="true"></script>
+    <script src="~/member.js" asp-append-version="true"></script>
+}
+else if (header == "auth")
+{
+    <script src="~/auth.js" asp-append-version="true"></script>
+}
+else
+{
+    <script src="~/nav.js" asp-append-version="true"></script>
+    <script src="~/script.js" asp-append-version="true"></script>
+    <script src="~/gallery.js" asp-append-version="true"></script>
+}
 </body>
 </html>

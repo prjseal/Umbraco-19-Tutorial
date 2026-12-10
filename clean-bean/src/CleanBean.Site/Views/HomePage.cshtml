@@ -1,5 +1,8 @@
-@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.HomePage>
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.HomePage>
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    ViewData["header"] = "public";
+}
 <main id="main">
     @await Html.GetBlockGridHtmlAsync(Model.PageContent)
 </main>
