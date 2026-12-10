@@ -1,0 +1,54 @@
+@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.AlbumPage>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    Layout = null;
+    var stickers = Model.Stickers?.OfType<Sticker>() ?? [];
+    var next = Model.NextPage;
+    var swapShop = Model.SwapShopLink;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>@Model.Name</title>
+    <style>
+        body { max-width: 46rem; margin: 2rem auto;
+               font-family: sans-serif; }
+        .album { display: grid; gap: 1rem;
+               grid-template-columns: repeat(4, 1fr); }
+        .sticker { padding: 0.75rem; text-align: center;
+               border: 3px solid #333; border-radius: 12px; }
+        .sticker img { width: 100%; border-radius: 8px; }
+        .rarity { font-weight: bold; text-transform: uppercase; }
+        .album-links a { margin-right: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>@Model.Name</h1>
+    <div class="album">
+        @foreach (var sticker in stickers)
+        {
+            <article class="sticker">
+                @if (sticker.Picture != null)
+                {
+                    <img src="@sticker.Picture.GetCropUrl("square")" alt="">
+                }
+                <h2>@sticker.Name</h2>
+                <p>@sticker.Nickname</p>
+                <p class="rarity">@sticker.Rarity</p>
+            </article>
+        }
+    </div>
+    <p class="album-links">
+        @if (next != null)
+        {
+            <a href="@next.Url()">Next: @next.Name</a>
+        }
+        @if (swapShop != null)
+        {
+            <a href="@swapShop.Url">@swapShop.Name</a>
+        }
+    </p>
+</body>
+</html>
