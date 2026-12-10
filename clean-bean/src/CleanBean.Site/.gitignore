@@ -483,3 +483,12 @@ umbraco-package-schema.json
 
 # Media files
 /wwwroot/media/
+
+##
+## Tier 0 asset build (tools/build-site-assets.mjs, root "build:site")
+##
+# Generated copies bundled from 00-html-css-js/css|js|fonts — keep favicon.ico
+/wwwroot/style.css
+/wwwroot/*.js
+/wwwroot/fonts/
+/wwwroot/favicon.svg

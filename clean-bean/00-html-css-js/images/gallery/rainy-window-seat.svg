@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f2efe6"/>
+  <rect x="20" y="20" width="360" height="200" rx="4" fill="#5a6485" opacity="0.12"/>
+  <g stroke="#17203f" stroke-width="6" fill="none">
+    <rect x="20" y="20" width="360" height="200" rx="4"/>
+    <line x1="140" y1="20" x2="140" y2="220"/>
+    <line x1="260" y1="20" x2="260" y2="220"/>
+    <line x1="20" y1="120" x2="380" y2="120"/>
+  </g>
+  <g stroke="#5a6485" stroke-width="2.5" opacity="0.6">
+    <line x1="60" y1="40" x2="45" y2="90"/>
+    <line x1="95" y1="35" x2="80" y2="100"/>
+    <line x1="180" y1="45" x2="165" y2="95"/>
+    <line x1="220" y1="38" x2="205" y2="105"/>
+    <line x1="300" y1="42" x2="285" y2="98"/>
+    <line x1="340" y1="36" x2="325" y2="102"/>
+    <line x1="70" y1="140" x2="55" y2="195"/>
+    <line x1="190" y1="150" x2="175" y2="200"/>
+    <line x1="310" y1="145" x2="295" y2="198"/>
+  </g>
+  <rect x="150" y="260" width="100" height="10" fill="#17203f"/>
+  <line x1="160" y1="270" x2="160" y2="310" stroke="#17203f" stroke-width="6"/>
+  <line x1="240" y1="270" x2="240" y2="310" stroke="#17203f" stroke-width="6"/>
+  <circle cx="200" cy="248" r="14" fill="#962c41"/>
+  <rect x="60" y="280" width="60" height="14" rx="6" fill="#17203f"/>
+  <path d="M60 280 C 40 280, 40 320, 60 320 L 60 294 Z" fill="none" stroke="#17203f" stroke-width="6"/>
+  <line x1="70" y1="280" x2="70" y2="330" stroke="#17203f" stroke-width="6"/>
+  <line x1="110" y1="280" x2="110" y2="330" stroke="#17203f" stroke-width="6"/>
+</svg>

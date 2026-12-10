@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f2efe6"/>
+  <rect x="0" y="0" width="230" height="260" fill="#e29caa" opacity="0.12"/>
+  <g stroke="#5a6485" stroke-width="4" fill="none">
+    <rect x="20" y="20" width="200" height="220" rx="4"/>
+    <line x1="120" y1="20" x2="120" y2="240"/>
+    <line x1="20" y1="130" x2="220" y2="130"/>
+  </g>
+  <polygon points="20,20 220,20 200,240 40,240" fill="#e29caa" opacity="0.18"/>
+  <rect x="0" y="300" width="400" height="60" fill="#17203f"/>
+  <rect x="0" y="292" width="400" height="10" fill="#0e1730"/>
+  <circle cx="270" cy="286" r="26" fill="#5a6485"/>
+  <circle cx="270" cy="286" r="26" fill="none" stroke="#17203f" stroke-width="3"/>
+  <rect x="256" y="228" width="28" height="48" rx="14" fill="#3a4360"/>
+  <circle cx="270" cy="216" r="16" fill="#3a4360"/>
+  <circle cx="345" cy="286" r="26" fill="#5a6485"/>
+  <circle cx="345" cy="286" r="26" fill="none" stroke="#17203f" stroke-width="3"/>
+  <rect x="331" y="228" width="28" height="48" rx="14" fill="#17203f"/>
+  <circle cx="345" cy="216" r="16" fill="#17203f"/>
+  <rect x="250" y="278" width="24" height="22" rx="3" fill="#f2efe6" stroke="#17203f" stroke-width="2"/>
+  <rect x="325" y="278" width="24" height="22" rx="3" fill="#f2efe6" stroke="#17203f" stroke-width="2"/>
+</svg>

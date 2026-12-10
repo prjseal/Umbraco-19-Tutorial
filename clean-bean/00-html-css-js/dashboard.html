@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Clean Bean</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261206.1">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="page">
+
+  <header class="site-header member-header">
+    <div class="site-header__inner">
+      <a class="brand" href="dashboard.html" aria-label="Clean Bean — home">
+        <svg class="brand__mark brand__mark--tall" viewBox="-12 -62 220 192" width="40" height="35" aria-hidden="true">
+          <rect x="0" y="0" width="150" height="26" rx="3" fill="var(--ink)"/>
+          <rect x="8" y="30" width="134" height="26" rx="3" fill="var(--ink)"/>
+          <rect x="16" y="60" width="118" height="26" rx="3" fill="var(--accent)"/>
+          <rect x="24" y="90" width="102" height="30" rx="3" fill="var(--ink)"/>
+          <path d="M150 46 C 195 46, 195 90, 150 90" stroke="var(--ink)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M45 -14 C 40 -28, 55 -32, 50 -46" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
+          <path d="M75 -14 C 70 -30, 85 -34, 80 -50" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <path d="M105 -14 C 100 -28, 115 -32, 110 -46" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+        <span class="brand__word">Clean Bean</span>
+      </a>
+
+      <div class="site-header__right">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="member-nav">
+          <span class="nav-toggle__box">
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+          </span>
+          <span class="nav-toggle__label">Menu</span>
+        </button>
+      </div>
+
+      <nav id="member-nav" class="site-nav member-nav" aria-label="Account">
+        <ul>
+          <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+          <li><a href="messages.html">Messages <span class="nav-badge">2</span></a></li>
+          <li><a href="usual-order.html">Your usual</a></li>
+          <li><a class="member-nav__logout" href="index.html">Log out</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="member-main">
+
+    <div class="member-intro">
+      <p class="section-label">Dashboard</p>
+      <h1 class="member-title">Welcome back, Alex.</h1>
+      <p class="member-subtitle">Here's what's new since your last visit.</p>
+    </div>
+
+    <div class="dashboard-grid">
+      <section class="dashboard-card" aria-labelledby="usual-heading">
+        <div class="dashboard-card__header">
+          <h2 id="usual-heading">Your usual</h2>
+          <a class="text-link text-link--small" href="usual-order.html">Edit →</a>
+        </div>
+        <p class="dashboard-card__order">Flat White · Oat milk · Extra shot</p>
+        <p class="dashboard-card__meta">Usually ready in around 6 minutes</p>
+        <button class="btn btn--ink dashboard-card__cta" type="button" id="order-usual-button">
+          <span class="btn__label">Order your usual</span>
+        </button>
+        <p class="dashboard-card__status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="dashboard-card" aria-labelledby="messages-heading">
+        <div class="dashboard-card__header">
+          <h2 id="messages-heading">Messages</h2>
+          <span class="nav-badge">2 new</span>
+        </div>
+        <p class="dashboard-card__preview"><strong>Clean Bean:</strong> "Your oat milk sub is noted on file now — no need to ask each time!"</p>
+        <p class="dashboard-card__meta">Yesterday, 4:12pm</p>
+        <a class="btn btn--outline dashboard-card__cta" href="messages.html">
+          <span class="btn__label">Open messages</span>
+        </a>
+      </section>
+    </div>
+
+    <nav class="dashboard-links" aria-label="Quick links">
+      <a class="text-link dashboard-links__item" href="menu.html">Browse the full menu →</a>
+      <a class="text-link dashboard-links__item" href="index.html#visit">Opening hours & location →</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <span class="site-footer__brand">
+      <svg class="site-footer__mark" viewBox="-12 -62 220 192" width="30" height="26" aria-hidden="true">
+        <rect x="0" y="0" width="150" height="26" rx="3" fill="var(--footer-muted)"/>
+        <rect x="8" y="30" width="134" height="26" rx="3" fill="var(--footer-muted)"/>
+        <rect x="16" y="60" width="118" height="26" rx="3" fill="var(--accent)"/>
+        <rect x="24" y="90" width="102" height="30" rx="3" fill="var(--footer-muted)"/>
+        <path d="M150 46 C 195 46, 195 90, 150 90" stroke="var(--footer-muted)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </svg>
+      © 2026 Clean Bean
+    </span>
+    <nav class="site-footer__legal" aria-label="Legal">
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </nav>
+    <span>Simple coffee, done properly.</span>
+  </footer>
+
+</div>
+
+<script src="nav.js"></script>
+<script src="member.js"></script>
+</body>
+</html>

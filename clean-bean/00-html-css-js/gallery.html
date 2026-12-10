@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery — Clean Bean</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261206.1">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="page">
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="Clean Bean — home">
+        <svg class="brand__mark brand__mark--tall" viewBox="-12 -62 220 192" width="40" height="35" aria-hidden="true">
+          <rect x="0" y="0" width="150" height="26" rx="3" fill="var(--ink)"/>
+          <rect x="8" y="30" width="134" height="26" rx="3" fill="var(--ink)"/>
+          <rect x="16" y="60" width="118" height="26" rx="3" fill="var(--accent)"/>
+          <rect x="24" y="90" width="102" height="30" rx="3" fill="var(--ink)"/>
+          <path d="M150 46 C 195 46, 195 90, 150 90" stroke="var(--ink)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M45 -14 C 40 -28, 55 -32, 50 -46" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
+          <path d="M75 -14 C 70 -30, 85 -34, 80 -50" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <path d="M105 -14 C 100 -28, 115 -32, 110 -46" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+        <span class="brand__word">Clean Bean</span>
+      </a>
+
+      <div class="site-header__right">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav-toggle__box">
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+          </span>
+          <span class="nav-toggle__label">Menu</span>
+        </button>
+      </div>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li>
+            <div class="site-nav__parent">
+              <a href="menu.html">Menu</a>
+              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="menu-submenu">
+                <svg class="submenu-toggle__chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
+                  <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="visually-hidden">Menu submenu</span>
+              </button>
+            </div>
+            <ul id="menu-submenu" class="site-nav__sub">
+              <li><a href="menu.html#food-heading">Food</a></li>
+              <li><a href="menu.html#drinks-heading">Drinks</a></li>
+            </ul>
+          </li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li>
+            <div class="site-nav__parent">
+              <a href="contact.html">Contact</a>
+              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="contact-submenu">
+                <svg class="submenu-toggle__chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
+                  <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="visually-hidden">Contact submenu</span>
+              </button>
+            </div>
+            <ul id="contact-submenu" class="site-nav__sub">
+              <li><a href="contact.html#location-heading">Location</a></li>
+              <li><a href="contact.html#opening-times-heading">Opening times</a></li>
+            </ul>
+          </li>
+          <li><a href="logo-variations.html">Brand</a></li>
+          <li><a href="sections.html">Sections</a></li>
+          <li><a href="login.html">Log in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="menu-page">
+
+    <div class="menu-page-intro">
+      <p class="section-label">From the room</p>
+      <h1 class="menu-page-intro__title">The full gallery.</h1>
+      <p class="menu-page-intro__subtitle">A closer look at the room, the counter, and the everyday moments in between. Tap any photo to open it full-size.</p>
+    </div>
+
+    <ul class="gallery__grid" id="gallery">
+      <li>
+        <figure>
+          <a href="images/gallery/shopfront-close-1264.webp" data-pswp-width="1264" data-pswp-height="848">
+            <img src="images/gallery/shopfront-close-1264.webp" srcset="images/gallery/shopfront-close-480.webp 480w, images/gallery/shopfront-close-800.webp 800w, images/gallery/shopfront-close-1264.webp 1264w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 30vw" alt="The Clean Bean shopfront on a cobbled Borough Market street" width="1264" height="848" loading="lazy">
+          </a>
+          <figcaption>The shopfront on Stoney Street</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a href="images/gallery/window-counter-1264.webp" data-pswp-width="1264" data-pswp-height="848">
+            <img src="images/gallery/window-counter-1264.webp" srcset="images/gallery/window-counter-480.webp 480w, images/gallery/window-counter-800.webp 800w, images/gallery/window-counter-1264.webp 1264w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 30vw" alt="Regulars at the window counter" width="1264" height="848" loading="lazy">
+          </a>
+          <figcaption>The window counter</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a href="images/gallery/latte-art-1200.webp" data-pswp-width="1200" data-pswp-height="896">
+            <img src="images/gallery/latte-art-1200.webp" srcset="images/gallery/latte-art-480.webp 480w, images/gallery/latte-art-800.webp 800w, images/gallery/latte-art-1200.webp 1200w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 30vw" alt="Latte art on a flat white" width="1200" height="896" loading="lazy">
+          </a>
+          <figcaption>Latte art</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a href="images/gallery/morning-light-1200.webp" data-pswp-width="1200" data-pswp-height="896">
+            <img src="images/gallery/morning-light-1200.webp" srcset="images/gallery/morning-light-480.webp 480w, images/gallery/morning-light-800.webp 800w, images/gallery/morning-light-1200.webp 1200w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 30vw" alt="Morning light across the tables" width="1200" height="896" loading="lazy">
+          </a>
+          <figcaption>Morning light</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a href="images/gallery/bakes-on-the-rack-1264.webp" data-pswp-width="1264" data-pswp-height="848">
+            <img src="images/gallery/bakes-on-the-rack-1264.webp" srcset="images/gallery/bakes-on-the-rack-480.webp 480w, images/gallery/bakes-on-the-rack-800.webp 800w, images/gallery/bakes-on-the-rack-1264.webp 1264w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 30vw" alt="Fresh bakes cooling on the rack" width="1264" height="848" loading="lazy">
+          </a>
+          <figcaption>Bakes on the rack</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a href="images/gallery/espresso-machine-1200.webp" data-pswp-width="1200" data-pswp-height="896">
+            <img src="images/gallery/espresso-machine-1200.webp" srcset="images/gallery/espresso-machine-480.webp 480w, images/gallery/espresso-machine-800.webp 800w, images/gallery/espresso-machine-1200.webp 1200w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 30vw" alt="The espresso machine mid-pull" width="1200" height="896" loading="lazy">
+          </a>
+          <figcaption>The espresso machine</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a href="images/gallery/counter-queue-1200.webp" data-pswp-width="1200" data-pswp-height="896">
+            <img src="images/gallery/counter-queue-1200.webp" srcset="images/gallery/counter-queue-480.webp 480w, images/gallery/counter-queue-800.webp 800w, images/gallery/counter-queue-1200.webp 1200w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 30vw" alt="A queue forming at the counter" width="1200" height="896" loading="lazy">
+          </a>
+          <figcaption>The counter queue</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a href="images/gallery/rainy-window-seat-1264.webp" data-pswp-width="1264" data-pswp-height="848">
+            <img src="images/gallery/rainy-window-seat-1264.webp" srcset="images/gallery/rainy-window-seat-480.webp 480w, images/gallery/rainy-window-seat-800.webp 800w, images/gallery/rainy-window-seat-1264.webp 1264w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 30vw" alt="A rainy-day window seat" width="1264" height="848" loading="lazy">
+          </a>
+          <figcaption>Rainy-day window seat</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a href="images/gallery/regulars-corner-table-1264.webp" data-pswp-width="1264" data-pswp-height="848">
+            <img src="images/gallery/regulars-corner-table-1264.webp" srcset="images/gallery/regulars-corner-table-480.webp 480w, images/gallery/regulars-corner-table-800.webp 800w, images/gallery/regulars-corner-table-1264.webp 1264w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 30vw" alt="Regulars at the corner table" width="1264" height="848" loading="lazy">
+          </a>
+          <figcaption>The regulars' corner table</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a href="images/gallery/pastry-case-1200.webp" data-pswp-width="1200" data-pswp-height="896">
+            <img src="images/gallery/pastry-case-1200.webp" srcset="images/gallery/pastry-case-480.webp 480w, images/gallery/pastry-case-800.webp 800w, images/gallery/pastry-case-1200.webp 1200w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 30vw" alt="The pastry case stocked for the morning" width="1200" height="896" loading="lazy">
+          </a>
+          <figcaption>The pastry case</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a href="images/gallery/roastery-shelf-1264.webp" data-pswp-width="1264" data-pswp-height="848">
+            <img src="images/gallery/roastery-shelf-1264.webp" srcset="images/gallery/roastery-shelf-480.webp 480w, images/gallery/roastery-shelf-800.webp 800w, images/gallery/roastery-shelf-1264.webp 1264w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 30vw" alt="Roastery bags lined up on the shelf" width="1264" height="848" loading="lazy">
+          </a>
+          <figcaption>The roastery shelf</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a href="images/gallery/closing-chairs-1200.webp" data-pswp-width="1200" data-pswp-height="896">
+            <img src="images/gallery/closing-chairs-1200.webp" srcset="images/gallery/closing-chairs-480.webp 480w, images/gallery/closing-chairs-800.webp 800w, images/gallery/closing-chairs-1200.webp 1200w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 30vw" alt="Chairs stacked at closing time" width="1200" height="896" loading="lazy">
+          </a>
+          <figcaption>Closing-time stack of chairs</figcaption>
+        </figure>
+      </li>
+    </ul>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ImageGallery",
+      "name": "Clean Bean — Gallery",
+      "description": "Photos from the room at Clean Bean: the counter, the espresso machine, morning light, and regulars in Borough Market.",
+      "image": [
+        { "@type": "ImageObject", "contentUrl": "https://cleanbean.example/images/gallery/shopfront-close-1264.webp", "name": "The shopfront on Stoney Street" },
+        { "@type": "ImageObject", "contentUrl": "https://cleanbean.example/images/gallery/window-counter-1264.webp", "name": "The window counter" },
+        { "@type": "ImageObject", "contentUrl": "https://cleanbean.example/images/gallery/latte-art-1200.webp", "name": "Latte art" },
+        { "@type": "ImageObject", "contentUrl": "https://cleanbean.example/images/gallery/morning-light-1200.webp", "name": "Morning light" },
+        { "@type": "ImageObject", "contentUrl": "https://cleanbean.example/images/gallery/bakes-on-the-rack-1264.webp", "name": "Bakes on the rack" },
+        { "@type": "ImageObject", "contentUrl": "https://cleanbean.example/images/gallery/espresso-machine-1200.webp", "name": "The espresso machine" },
+        { "@type": "ImageObject", "contentUrl": "https://cleanbean.example/images/gallery/counter-queue-1200.webp", "name": "The counter queue" },
+        { "@type": "ImageObject", "contentUrl": "https://cleanbean.example/images/gallery/rainy-window-seat-1264.webp", "name": "Rainy-day window seat" },
+        { "@type": "ImageObject", "contentUrl": "https://cleanbean.example/images/gallery/regulars-corner-table-1264.webp", "name": "The regulars' corner table" },
+        { "@type": "ImageObject", "contentUrl": "https://cleanbean.example/images/gallery/pastry-case-1200.webp", "name": "The pastry case" },
+        { "@type": "ImageObject", "contentUrl": "https://cleanbean.example/images/gallery/roastery-shelf-1264.webp", "name": "The roastery shelf" },
+        { "@type": "ImageObject", "contentUrl": "https://cleanbean.example/images/gallery/closing-chairs-1200.webp", "name": "Closing-time stack of chairs" }
+      ]
+    }
+    </script>
+
+  </main>
+
+  <footer class="site-footer">
+    <span class="site-footer__brand">
+      <svg class="site-footer__mark" viewBox="-12 -62 220 192" width="30" height="26" aria-hidden="true">
+        <rect x="0" y="0" width="150" height="26" rx="3" fill="var(--footer-muted)"/>
+        <rect x="8" y="30" width="134" height="26" rx="3" fill="var(--footer-muted)"/>
+        <rect x="16" y="60" width="118" height="26" rx="3" fill="var(--accent)"/>
+        <rect x="24" y="90" width="102" height="30" rx="3" fill="var(--footer-muted)"/>
+        <path d="M150 46 C 195 46, 195 90, 150 90" stroke="var(--footer-muted)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </svg>
+      © 2026 Clean Bean
+    </span>
+    <nav class="site-footer__legal" aria-label="Legal">
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </nav>
+    <span>Simple coffee, done properly.</span>
+  </footer>
+
+</div>
+
+<script src="nav.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>
